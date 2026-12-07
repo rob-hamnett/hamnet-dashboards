@@ -431,7 +431,7 @@
         {
           "editorMode": "code",
           "exemplar": false,
-          "expr": "(voltage_v - .52)/1 * 100 > 0",
+          "expr": "weather:rain_depth_percent",
           "instant": true,
           "legendFormat": "% of tank full",
           "range": false,
@@ -515,7 +515,7 @@
           {
             "matcher": {
               "id": "byFrameRefID",
-              "options": "A"
+              "options": "C"
             },
             "properties": [
               {
@@ -556,6 +556,7 @@
         {
           "editorMode": "code",
           "expr": "(voltage_v - .52)/1 * 100 > 0",
+          "hide": true,
           "legendFormat": "% of tank full",
           "range": true,
           "refId": "A"
@@ -571,6 +572,17 @@
           "legendFormat": "__auto",
           "range": true,
           "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "P4169E866C3094E38"
+          },
+          "editorMode": "code",
+          "expr": "weather:rain_depth_percent",
+          "legendFormat": "% of tank full",
+          "range": true,
+          "refId": "C"
         }
       ],
       "title": "Water Tank Pressure (V to %}",
@@ -1923,8 +1935,8 @@
       {
         "allowCustomValue": false,
         "current": {
-          "text": "21.22",
-          "value": "21.22"
+          "text": "18.54",
+          "value": "18.54"
         },
         "datasource": {
           "type": "prometheus",
@@ -1974,8 +1986,8 @@
       },
       {
         "current": {
-          "text": "70.196",
-          "value": "70.196"
+          "text": "65.372",
+          "value": "65.372"
         },
         "datasource": {
           "type": "prometheus",
@@ -1997,8 +2009,8 @@
       },
       {
         "current": {
-          "text": "70.19",
-          "value": "70.19"
+          "text": "65.37",
+          "value": "65.37"
         },
         "datasource": {
           "type": "prometheus",
@@ -2028,6 +2040,6 @@
   "timezone": "browser",
   "title": "Weather",
   "uid": "ads7qvx",
-  "version": 2,
+  "version": 3,
   "weekStart": ""
 }
