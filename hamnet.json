@@ -155,7 +155,7 @@
           "refId": "A"
         }
       ],
-      "title": "Temperature - $temp_f_short\u00b0F",
+      "title": "Temperature - $temp_f_short°F",
       "type": "timeseries"
     },
     {
@@ -818,7 +818,7 @@
         "type": "prometheus",
         "uid": "P4169E866C3094E38"
       },
-      "description": "Cone = downwind transport from Halema'uma'u, length scales with wind. Published every 5 min by neuromancer-live-sync to GitHub (globally trusted cert \u2014 works on any device without the home CA). LAN live+time-travel original: vog.neuromancer.home.arpa/wind-cone.geojson?at=<ts>.",
+      "description": "Cone = downwind transport from Halema'uma'u, length scales with wind. Published every 5 min by neuromancer-live-sync to GitHub (globally trusted cert — works on any device without the home CA). LAN live+time-travel original: vog.neuromancer.home.arpa/wind-cone.geojson?at=<ts>.",
       "fieldConfig": {
         "defaults": {
           "custom": {
@@ -1025,7 +1025,7 @@
           "refId": "A"
         }
       ],
-      "title": "Vog Transport \u2014 Kilauea \u2192 Volcano Village (live wind)",
+      "title": "Vog Transport — Kilauea → Volcano Village (live wind)",
       "type": "geomap"
     },
     {
@@ -1615,7 +1615,7 @@
         "type": "prometheus",
         "uid": "P4169E866C3094E38"
       },
-      "description": "SPS30 mass concentrations. Dashed lines = EPA 2024 PM2.5 category breakpoints (\u00b5g/m\u00b3): 9.1 Moderate \u00b7 35.5 sensitive groups \u00b7 55.5 unhealthy-for-everyone \u00b7 125.5 very unhealthy \u00b7 225.5 hazardous. Official categories apply to 24-h means; PM1.0/PM4 are informational sizes.",
+      "description": "SPS30 mass concentrations. Dashed lines = EPA 2024 PM2.5 category breakpoints (µg/m³): 9.1 Moderate · 35.5 sensitive groups · 55.5 unhealthy-for-everyone · 125.5 very unhealthy · 225.5 hazardous. Official categories apply to 24-h means; PM1.0/PM4 are informational sizes.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1738,7 +1738,7 @@
         "type": "prometheus",
         "uid": "P4169E866C3094E38"
       },
-      "description": "Live AQI from PM2.5 (EPA 2024 breakpoints, instantaneous \u2014 official AQI uses a 24-h mean, so treat this as a dial, not an advisory).",
+      "description": "Live AQI from PM2.5 (EPA 2024 breakpoints, instantaneous — official AQI uses a 24-h mean, so treat this as a dial, not an advisory).",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1838,7 +1838,7 @@
           "showLineNumbers": false,
           "showMiniMap": false
         },
-        "content": "| \u00b5g/m\u00b3 | AQI | What to do |\n|---|---|---|\n| 0\u20139 | 0\u201350 Good | island air |\n| 9.1\u201335.4 | 51\u2013100 Moderate | fine; sensitive types ease off |\n| 35.5\u201355.4 | 101\u2013150 USG | asthma/heart/kids/elders less time out |\n| 55.5\u2013125.4 | 151\u2013200 Unhealthy | everybody inside, windows shut |\n| 125.5\u2013225.4 | 201\u2013300 Very unhealthy | serious smoke event |\n| 225.5+ | 301+ Hazardous | sealed up, N95 to move around |\n\n*Instant AQI, not the official 24-h average. Alerts trip on 10-min means at 35.4 / 55.4 / 225.4.*",
+        "content": "| µg/m³ | AQI | What to do |\n|---|---|---|\n| 0–9 | 0–50 Good | island air |\n| 9.1–35.4 | 51–100 Moderate | fine; sensitive types ease off |\n| 35.5–55.4 | 101–150 USG | asthma/heart/kids/elders less time out |\n| 55.5–125.4 | 151–200 Unhealthy | everybody inside, windows shut |\n| 125.5–225.4 | 201–300 Very unhealthy | serious smoke event |\n| 225.5+ | 301+ Hazardous | sealed up, N95 to move around |\n\n*Instant AQI, not the official 24-h average. Alerts trip on 10-min means at 35.4 / 55.4 / 225.4.*",
         "mode": "markdown",
         "scroll": true,
         "summary": false
@@ -1852,7 +1852,7 @@
         "type": "prometheus",
         "uid": "P4169E866C3094E38"
       },
-      "description": "Pixel chemtainer frame chosen by $tank_value \u2014 a query variable holding round(level) AT THE END OF THE SELECTED TIME RANGE (refreshes with the range). 101 static frames (0-100%) on GitHub: any device, no home CA, time travel included. Ranges with no station data within 6h of their end show 'offline'.",
+      "description": "Pixel chemtainer frame chosen by $tank_value — a query variable holding round(level) AT THE END OF THE SELECTED TIME RANGE (refreshes with the range). 101 static frames (0-100%) on GitHub: any device, no home CA, time travel included. Ranges with no station data within 6h of their end show 'offline'.",
       "fieldConfig": {
         "defaults": {},
         "overrides": []
@@ -2447,8 +2447,8 @@
       {
         "allowCustomValue": false,
         "current": {
-          "text": "14.99",
-          "value": "14.99"
+          "text": "19.11",
+          "value": "19.11"
         },
         "datasource": {
           "type": "prometheus",
@@ -2473,8 +2473,8 @@
       {
         "allowCustomValue": false,
         "current": {
-          "text": "100",
-          "value": "100"
+          "text": "",
+          "value": ""
         },
         "datasource": {
           "type": "prometheus",
@@ -2498,8 +2498,8 @@
       },
       {
         "current": {
-          "text": "58.982",
-          "value": "58.982"
+          "text": "66.398",
+          "value": "66.398"
         },
         "datasource": {
           "type": "prometheus",
@@ -2521,8 +2521,8 @@
       },
       {
         "current": {
-          "text": "58.98",
-          "value": "58.98"
+          "text": "66.39",
+          "value": "66.39"
         },
         "datasource": {
           "type": "prometheus",
@@ -2543,30 +2543,29 @@
         "type": "query"
       },
       {
-        "name": "tank_value",
-        "label": "tank frame",
-        "type": "query",
+        "current": {
+          "text": "87",
+          "value": "87"
+        },
         "datasource": {
           "type": "prometheus",
           "uid": "P4169E866C3094E38"
         },
-        "query": {
-          "query": "clamp_max(clamp_min(round(weather:rain_depth_percent), 0), 100)",
-          "refId": "tank_value",
-          "queryType": "instantQuery"
-        },
-        "definition": "tank level at range end, rounded",
-        "refresh": 1,
-        "regex": "/.*\\}\\s+(\\d+)/",
+        "definition": "query_result(clamp_max(clamp_min(round(weather:rain_depth_percent), 0), 100))",
         "hide": 2,
-        "multi": false,
         "includeAll": false,
-        "current": {
-          "text": "92",
-          "value": "92"
+        "label": "tank frame",
+        "name": "tank_value",
+        "options": [],
+        "query": {
+          "qryType": 3,
+          "query": "query_result(clamp_max(clamp_min(round(weather:rain_depth_percent), 0), 100))",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
-        "skipUrlSync": false,
-        "options": []
+        "refresh": 2,
+        "regex": "/.*\\}\\s+(\\d+)/",
+        "regexApplyTo": "value",
+        "type": "query"
       }
     ]
   },
@@ -2578,6 +2577,6 @@
   "timezone": "browser",
   "title": "Weather",
   "uid": "ads7qvx",
-  "version": 18,
+  "version": 22,
   "weekStart": ""
 }
