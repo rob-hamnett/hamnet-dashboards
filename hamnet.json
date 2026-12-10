@@ -1868,12 +1868,24 @@
                 "value": 0
               },
               {
+                "color": "yellow",
+                "value": 9.1
+              },
+              {
                 "color": "orange",
-                "value": 50
+                "value": 35.5
               },
               {
                 "color": "red",
-                "value": 100
+                "value": 55.5
+              },
+              {
+                "color": "purple",
+                "value": 125.5
+              },
+              {
+                "color": "#7a0c0e",
+                "value": 225.5
               }
             ]
           }
@@ -1923,7 +1935,8 @@
         }
       ],
       "title": "Particulate Matter (Air Quality) %",
-      "type": "timeseries"
+      "type": "timeseries",
+      "description": "SPS30 mass concentrations. Dashed lines = EPA 2024 PM2.5 category breakpoints (\u00b5g/m\u00b3): 9.1 Moderate \u00b7 35.5 sensitive groups \u00b7 55.5 unhealthy-for-everyone \u00b7 125.5 very unhealthy \u00b7 225.5 hazardous. Official categories apply to 24-h means; PM1.0/PM4 are informational sizes."
     },
     {
       "datasource": {
@@ -2140,6 +2153,6 @@
   "timezone": "browser",
   "title": "Weather",
   "uid": "ads7qvx",
-  "version": 4,
+  "version": 5,
   "weekStart": ""
 }
