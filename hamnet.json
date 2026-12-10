@@ -919,6 +919,45 @@
                 {
                   "check": {
                     "operation": "eq",
+                    "property": "calm",
+                    "value": true
+                  },
+                  "style": {
+                    "color": {
+                      "fixed": "#E02F44"
+                    },
+                    "opacity": 0.18,
+                    "rotation": {
+                      "fixed": 0,
+                      "max": 360,
+                      "min": -360,
+                      "mode": "mod"
+                    },
+                    "size": {
+                      "fixed": 5,
+                      "max": 15,
+                      "min": 2
+                    },
+                    "symbol": {
+                      "fixed": "img/icons/marker/circle.svg",
+                      "mode": "fixed"
+                    },
+                    "symbolAlign": {
+                      "horizontal": "center",
+                      "vertical": "center"
+                    },
+                    "textConfig": {
+                      "fontSize": 12,
+                      "offsetX": 0,
+                      "offsetY": 0,
+                      "textAlign": "center",
+                      "textBaseline": "middle"
+                    }
+                  }
+                },
+                {
+                  "check": {
+                    "operation": "eq",
                     "property": "impact",
                     "value": true
                   },
@@ -1084,7 +1123,10 @@
               "name",
               "label",
               "speed_kmh",
-              "impact"
+              "impact",
+              "calm",
+              "plume_index",
+              "crosswind_km"
             ]
           }
         ],
