@@ -1852,7 +1852,7 @@
         "type": "prometheus",
         "uid": "P4169E866C3094E38"
       },
-      "description": "Pixel chemtainer, republished from live data every 5 min (any device, no home CA). Shows current level; time-range travel exists only on the LAN version (vog.neuromancer.home.arpa/tankscreen.svg?at=<ts>) \u2014 Grafana-side value->URL mapping is impossible on this VM build (no MetricsQL format()).",
+      "description": "Pixel chemtainer frame chosen by $tank_value \u2014 a query variable holding round(level) AT THE END OF THE SELECTED TIME RANGE (refreshes with the range). 101 static frames (0-100%) on GitHub: any device, no home CA, time travel included. Ranges with no station data within 6h of their end show 'offline'.",
       "fieldConfig": {
         "defaults": {},
         "overrides": []
@@ -1899,7 +1899,7 @@
             "uid": "P4169E866C3094E38"
           },
           "editorMode": "code",
-          "expr": "label_replace(weather:rain_depth_percent, \"src\", \"https://raw.githubusercontent.com/rob-hamnett/neuromancer-live/live/tankscreen.svg\", \"job\", \".+\")",
+          "expr": "label_replace(weather:rain_depth_percent, \"src\", \"https://raw.githubusercontent.com/rob-hamnett/neuromancer-live/live/tanks/tank-${tank_value:raw}.svg\", \"job\", \".+\")",
           "format": "table",
           "instant": true,
           "legendFormat": "__auto",
@@ -2541,6 +2541,31 @@
         "regex": ".*?(\\d+\\.\\d{2}|\\d).*",
         "regexApplyTo": "value",
         "type": "query"
+      },
+      {
+        "name": "tank_value",
+        "label": "tank frame",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "P4169E866C3094E38"
+        },
+        "query": {
+          "query": "clamp_max(clamp_min(round(last_over_time(weather:rain_depth_percent[6h])), 0), 100)",
+          "refId": "tank_value"
+        },
+        "definition": "tank level at range end, rounded",
+        "refresh": 2,
+        "regex": "",
+        "hide": 2,
+        "multi": false,
+        "includeAll": false,
+        "current": {
+          "text": "92",
+          "value": "92"
+        },
+        "skipUrlSync": false,
+        "options": []
       }
     ]
   },
@@ -2552,6 +2577,6 @@
   "timezone": "browser",
   "title": "Weather",
   "uid": "ads7qvx",
-  "version": 17,
+  "version": 18,
   "weekStart": ""
 }
