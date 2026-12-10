@@ -2453,7 +2453,7 @@
     {
       "type": "volkovlabs-image-panel",
       "title": "Water Tank Level",
-      "description": "Business Media panel fed by a string field carrying the live pixel-tank SVG URL (aloha /tankscreen.svg): top darkens as tank drops, cyan waterline, % baked in, red under 20.",
+      "description": "Live pixel chemtainer at the END of the selected time range (?at=${__to}, last value in range like a stat panel, 24h last_over_time fallback across gaps). Top darkens as tank drops; animated pixel waterline; % baked in; red under 20.",
       "id": 22,
       "gridPos": {
         "h": 10,
@@ -2496,7 +2496,7 @@
             "uid": "P4169E866C3094E38"
           },
           "editorMode": "code",
-          "expr": "label_replace(weather:rain_depth_percent, \"src\", \"https://vog.neuromancer.home.arpa/tankscreen.svg\", \"job\", \".+\")",
+          "expr": "label_replace(weather:rain_depth_percent, \"src\", \"https://vog.neuromancer.home.arpa/tankscreen.svg?at=${__to:int}\", \"job\", \".+\")",
           "format": "table",
           "instant": true,
           "legendFormat": "__auto",
@@ -2626,6 +2626,6 @@
   "timezone": "browser",
   "title": "Weather",
   "uid": "ads7qvx",
-  "version": 13,
+  "version": 14,
   "weekStart": ""
 }
