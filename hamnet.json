@@ -2555,7 +2555,7 @@
           "refId": "tank_value"
         },
         "definition": "tank level at range end, rounded",
-        "refresh": 2,
+        "refresh": 1,
         "regex": "",
         "hide": 2,
         "multi": false,
