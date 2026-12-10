@@ -155,7 +155,7 @@
           "refId": "A"
         }
       ],
-      "title": "Temperature - $temp_f_short\u00b0F",
+      "title": "Temperature - $temp_f_short°F",
       "type": "timeseries"
     },
     {
@@ -367,426 +367,6 @@
         }
       ],
       "title": "Barometric Pressure kPa",
-      "type": "timeseries"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "P4169E866C3094E38"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "displayName": "Water Tank",
-          "fieldMinMax": false,
-          "mappings": [],
-          "min": 0,
-          "thresholds": {
-            "mode": "percentage",
-            "steps": [
-              {
-                "color": "red",
-                "value": 0
-              },
-              {
-                "color": "yellow",
-                "value": 10
-              },
-              {
-                "color": "green",
-                "value": 50
-              }
-            ]
-          },
-          "unit": "percent"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 4,
-        "x": 0,
-        "y": 9
-      },
-      "id": 14,
-      "options": {
-        "minVizHeight": 75,
-        "minVizWidth": 75,
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showThresholdLabels": false,
-        "showThresholdMarkers": true,
-        "sizing": "auto"
-      },
-      "pluginVersion": "12.4.0",
-      "targets": [
-        {
-          "editorMode": "code",
-          "exemplar": false,
-          "expr": "weather:rain_depth_percent",
-          "instant": true,
-          "legendFormat": "% of tank full",
-          "range": false,
-          "refId": "A"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "cfdp4vfp6uxoge"
-          },
-          "editorMode": "code",
-          "expr": "avg_over_time(voltage_v[5m])",
-          "hide": true,
-          "legendFormat": "__auto",
-          "range": true,
-          "refId": "B"
-        }
-      ],
-      "title": "",
-      "type": "gauge"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "P4169E866C3094E38"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": false,
-            "axisColorMode": "text",
-            "axisLabel": "",
-            "axisPlacement": "auto",
-            "axisSoftMax": 100,
-            "barAlignment": 0,
-            "barWidthFactor": 0.6,
-            "drawStyle": "line",
-            "fillOpacity": 20,
-            "gradientMode": "opacity",
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            },
-            "insertNulls": false,
-            "lineInterpolation": "linear",
-            "lineWidth": 1,
-            "pointSize": 5,
-            "scaleDistribution": {
-              "type": "linear"
-            },
-            "showPoints": "auto",
-            "showValues": false,
-            "spanNulls": false,
-            "stacking": {
-              "group": "A",
-              "mode": "none"
-            },
-            "thresholdsStyle": {
-              "mode": "off"
-            }
-          },
-          "fieldMinMax": false,
-          "mappings": [],
-          "min": 0,
-          "thresholds": {
-            "mode": "percentage",
-            "steps": [
-              {
-                "color": "transparent",
-                "value": 0
-              }
-            ]
-          }
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byFrameRefID",
-              "options": "C"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "fixedColor": "blue",
-                  "mode": "shades"
-                }
-              }
-            ]
-          }
-        ]
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 10,
-        "x": 4,
-        "y": 9
-      },
-      "id": 7,
-      "options": {
-        "legend": {
-          "calcs": [
-            "diffperc"
-          ],
-          "displayMode": "table",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "tooltip": {
-          "hideZeros": false,
-          "mode": "single",
-          "sort": "none"
-        }
-      },
-      "pluginVersion": "12.4.0",
-      "targets": [
-        {
-          "editorMode": "code",
-          "expr": "(voltage_v - .52)/1 * 100 > 0",
-          "hide": true,
-          "legendFormat": "% of tank full",
-          "range": true,
-          "refId": "A"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "cfdp4vfp6uxoge"
-          },
-          "editorMode": "code",
-          "expr": "avg_over_time(voltage_v[5m])",
-          "hide": true,
-          "legendFormat": "__auto",
-          "range": true,
-          "refId": "B"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "P4169E866C3094E38"
-          },
-          "editorMode": "code",
-          "expr": "weather:rain_depth_percent",
-          "legendFormat": "% of tank full",
-          "range": true,
-          "refId": "C"
-        }
-      ],
-      "title": "Water Tank Pressure (V to %}",
-      "type": "timeseries"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "P4169E866C3094E38"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "fixedColor": "blue",
-            "mode": "fixed"
-          },
-          "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": false,
-            "axisColorMode": "text",
-            "axisLabel": "",
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "barWidthFactor": 0.6,
-            "drawStyle": "line",
-            "fillOpacity": 32,
-            "gradientMode": "opacity",
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            },
-            "insertNulls": false,
-            "lineInterpolation": "linear",
-            "lineWidth": 1,
-            "pointSize": 5,
-            "scaleDistribution": {
-              "type": "linear"
-            },
-            "showPoints": "auto",
-            "showValues": false,
-            "spanNulls": false,
-            "stacking": {
-              "group": "A",
-              "mode": "none"
-            },
-            "thresholdsStyle": {
-              "mode": "off"
-            }
-          },
-          "mappings": [],
-          "noValue": "No Rain",
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "blue",
-                "value": 0
-              }
-            ]
-          }
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byFrameRefID",
-              "options": "A"
-            },
-            "properties": [
-              {
-                "id": "custom.drawStyle",
-                "value": "bars"
-              },
-              {
-                "id": "custom.axisSoftMin",
-                "value": 0
-              },
-              {
-                "id": "custom.axisSoftMax",
-                "value": 0.279
-              },
-              {
-                "id": "custom.axisPlacement",
-                "value": "hidden"
-              },
-              {
-                "id": "color",
-                "value": {
-                  "fixedColor": "#605c5ce6",
-                  "mode": "fixed"
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byFrameRefID",
-              "options": "B"
-            },
-            "properties": [
-              {
-                "id": "custom.lineStyle",
-                "value": {
-                  "fill": "solid"
-                }
-              },
-              {
-                "id": "custom.lineInterpolation",
-                "value": "smooth"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Tips"
-            },
-            "properties": [
-              {
-                "id": "custom.drawStyle",
-                "value": "bars"
-              },
-              {
-                "id": "custom.axisPlacement",
-                "value": "hidden"
-              },
-              {
-                "id": "custom.axisSoftMin",
-                "value": 0
-              },
-              {
-                "id": "custom.axisSoftMax",
-                "value": 0.28
-              },
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed"
-                }
-              }
-            ]
-          }
-        ]
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 10,
-        "x": 14,
-        "y": 9
-      },
-      "id": 2,
-      "interval": "30s",
-      "options": {
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "tooltip": {
-          "hideZeros": false,
-          "mode": "single",
-          "sort": "none"
-        }
-      },
-      "pluginVersion": "12.4.0",
-      "targets": [
-        {
-          "editorMode": "code",
-          "expr": "increase(rain_mm_total[$__interval]) > 0 or increase(rain_tips_total[$__interval] * .011 ) ",
-          "legendFormat": "Tips",
-          "range": true,
-          "refId": "A"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "cfdp4vfp6uxoge"
-          },
-          "editorMode": "code",
-          "expr": "(rain_mm_total[30s]) or ((rain_tips_total[30s]) * 0.011)",
-          "legendFormat": "Rainfall mm accumulation",
-          "range": true,
-          "refId": "B"
-        }
-      ],
-      "title": "Rain Precipitation (mm)",
-      "transformations": [
-        {
-          "id": "calculateField",
-          "options": {
-            "alias": "Rainfall cumulative accumulation",
-            "cumulative": {
-              "field": "Tips",
-              "reducer": "sum"
-            },
-            "mode": "cumulativeFunctions",
-            "reduce": {
-              "reducer": "sum"
-            },
-            "replaceFields": true
-          }
-        }
-      ],
       "type": "timeseries"
     },
     {
@@ -1044,10 +624,10 @@
         ]
       },
       "gridPos": {
-        "h": 3,
-        "w": 5,
+        "h": 4,
+        "w": 3,
         "x": 0,
-        "y": 17
+        "y": 9
       },
       "id": 10,
       "options": {
@@ -1121,10 +701,63 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 17,
-        "w": 7,
-        "x": 5,
-        "y": 17
+        "h": 4,
+        "w": 3,
+        "x": 3,
+        "y": 9
+      },
+      "id": 5,
+      "options": {
+        "apparentWindColor": "red",
+        "apparentWindDirField": "wind_dir_deg",
+        "apparentWindSpdField": "",
+        "apparentWindSpdUom": "kts",
+        "bezelColor": "transparent",
+        "dialColor": "#00000000",
+        "headingField": "",
+        "needleColor": "red",
+        "needlePng": "",
+        "needleSvg": "",
+        "needleType": "arrow",
+        "rotationMode": "rotate-needle",
+        "showHeadingValue": false,
+        "showLabels": true,
+        "tailColor": "gray",
+        "textColor": "text",
+        "trueWindColor": "blue",
+        "trueWindDirField": "",
+        "trueWindSpdField": "",
+        "trueWindSpdUom": "kts"
+      },
+      "pluginVersion": "2.1.3",
+      "targets": [
+        {
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "wind_dir_deg",
+          "instant": true,
+          "legendFormat": "__auto",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "",
+      "type": "oceandatatools-compass-panel"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "P4169E866C3094E38"
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 9,
+        "x": 6,
+        "y": 9
       },
       "id": 17,
       "options": {
@@ -1179,6 +812,354 @@
         }
       ],
       "type": "operato-windrose-panel"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "P4169E866C3094E38"
+      },
+      "description": "Cone = downwind transport path from Halema'uma'u (wind_dir + 180°), length scales with speed, computed live at vog.neuromancer.home.arpa (aloha). Red centerline = cone currently covers the village. Refresh follows dashboard interval.",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 9,
+        "x": 15,
+        "y": 9
+      },
+      "id": 21,
+      "options": {
+        "basemap": {
+          "config": {
+            "server": "streets",
+            "showLabels": true,
+            "theme": "auto"
+          },
+          "name": "Layer 0",
+          "noRepeat": false,
+          "opacity": 0.4,
+          "tooltip": true,
+          "type": "esri-xyz"
+        },
+        "controls": {
+          "mouseWheelZoom": false,
+          "showAttribution": false,
+          "showDebug": false,
+          "showMeasure": false,
+          "showScale": false,
+          "showZoom": false
+        },
+        "layers": [
+          {
+            "config": {
+              "rules": [
+                {
+                  "check": {
+                    "operation": "eq",
+                    "property": "name",
+                    "value": "Volcano Village"
+                  },
+                  "style": {
+                    "color": {
+                      "fixed": "#0fcc4c"
+                    },
+                    "opacity": 1,
+                    "rotation": {
+                      "fixed": 0,
+                      "max": 360,
+                      "min": -360,
+                      "mode": "mod"
+                    },
+                    "size": {
+                      "fixed": 5,
+                      "max": 15,
+                      "min": 2
+                    },
+                    "symbol": {
+                      "fixed": "img/icons/marker/circle.svg",
+                      "mode": "fixed"
+                    },
+                    "symbolAlign": {
+                      "horizontal": "center",
+                      "vertical": "center"
+                    },
+                    "textConfig": {
+                      "fontSize": 12,
+                      "offsetX": 0,
+                      "offsetY": 0,
+                      "textAlign": "center",
+                      "textBaseline": "middle"
+                    }
+                  }
+                },
+                {
+                  "check": {
+                    "operation": "eq",
+                    "property": "name",
+                    "value": "wind transport 180°"
+                  },
+                  "style": {
+                    "color": {
+                      "fixed": "#73BF69"
+                    },
+                    "opacity": 0.4,
+                    "rotation": {
+                      "fixed": 0,
+                      "max": 360,
+                      "min": -360,
+                      "mode": "mod"
+                    },
+                    "size": {
+                      "fixed": 5,
+                      "max": 15,
+                      "min": 2
+                    },
+                    "symbol": {
+                      "fixed": "img/icons/marker/circle.svg",
+                      "mode": "fixed"
+                    },
+                    "symbolAlign": {
+                      "horizontal": "center",
+                      "vertical": "center"
+                    },
+                    "textConfig": {
+                      "fontSize": 12,
+                      "offsetX": 0,
+                      "offsetY": 0,
+                      "textAlign": "center",
+                      "textBaseline": "middle"
+                    }
+                  }
+                }
+              ],
+              "src": "https://vog.neuromancer.home.arpa/wind-cone.geojson",
+              "style": {
+                "color": {
+                  "fixed": "#FF9830"
+                },
+                "opacity": 0.4,
+                "rotation": {
+                  "fixed": 0,
+                  "max": 360,
+                  "min": -360,
+                  "mode": "mod"
+                },
+                "size": {
+                  "fixed": 5,
+                  "max": 15,
+                  "min": 2
+                },
+                "symbol": {
+                  "fixed": "img/icons/marker/circle.svg",
+                  "mode": "fixed"
+                },
+                "symbolAlign": {
+                  "horizontal": "center",
+                  "vertical": "center"
+                },
+                "textConfig": {
+                  "fontSize": 12,
+                  "offsetX": 0,
+                  "offsetY": 0,
+                  "textAlign": "center",
+                  "textBaseline": "middle"
+                }
+              }
+            },
+            "layer-tooltip": true,
+            "name": "Layer 1",
+            "opacity": 0.4,
+            "tooltip": true,
+            "type": "geojson"
+          }
+        ],
+        "tooltip": {
+          "mode": "details"
+        },
+        "tooltips": [
+          {
+            "properties": [
+              "name",
+              "label",
+              "speed_kmh",
+              "impact"
+            ]
+          }
+        ],
+        "view": {
+          "allLayers": false,
+          "id": "coords",
+          "lat": 19.408116,
+          "lon": -155.275651,
+          "noRepeat": false,
+          "zoom": 12.46
+        }
+      },
+      "pluginVersion": "12.4.0",
+      "targets": [
+        {
+          "refId": "A"
+        }
+      ],
+      "title": "Vog Transport — Kilauea → Volcano Village (live wind)",
+      "type": "geomap"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "P4169E866C3094E38"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": 0
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "0": {
+                        "index": 0
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "0": {
+                        "index": 0
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 6,
+        "x": 0,
+        "y": 13
+      },
+      "id": 15,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "horizontal",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "12.4.0",
+      "targets": [
+        {
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "wind_dir_deg",
+          "hide": true,
+          "instant": true,
+          "interval": "",
+          "legendFormat": "Wind Direction",
+          "range": false,
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cfdp4vfp6uxoge"
+          },
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "avg_over_time(wind_kmh[$__range])",
+          "instant": false,
+          "legendFormat": "Avg Windspeed (km/h)",
+          "range": true,
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cfdp4vfp6uxoge"
+          },
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "max_over_time(wind_kmh[$__range])",
+          "instant": false,
+          "legendFormat": "Max Windspeed (km/h)",
+          "range": true,
+          "refId": "C"
+        }
+      ],
+      "title": "",
+      "type": "stat"
     },
     {
       "datasource": {
@@ -1261,8 +1242,8 @@
       "gridPos": {
         "h": 8,
         "w": 12,
-        "x": 12,
-        "y": 17
+        "x": 0,
+        "y": 18
       },
       "id": 4,
       "interval": "15s",
@@ -1331,139 +1312,6 @@
       "fieldConfig": {
         "defaults": {
           "color": {
-            "mode": "thresholds"
-          },
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "text",
-                "value": 0
-              }
-            ]
-          }
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byFrameRefID",
-              "options": "B"
-            },
-            "properties": [
-              {
-                "id": "mappings",
-                "value": [
-                  {
-                    "options": {
-                      "0": {
-                        "index": 0
-                      }
-                    },
-                    "type": "value"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byFrameRefID",
-              "options": "C"
-            },
-            "properties": [
-              {
-                "id": "mappings",
-                "value": [
-                  {
-                    "options": {
-                      "0": {
-                        "index": 0
-                      }
-                    },
-                    "type": "value"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      "gridPos": {
-        "h": 6,
-        "w": 5,
-        "x": 0,
-        "y": 20
-      },
-      "id": 15,
-      "options": {
-        "colorMode": "value",
-        "graphMode": "none",
-        "justifyMode": "center",
-        "orientation": "horizontal",
-        "percentChangeColorMode": "standard",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showPercentChange": false,
-        "textMode": "auto",
-        "wideLayout": true
-      },
-      "pluginVersion": "12.4.0",
-      "targets": [
-        {
-          "editorMode": "code",
-          "exemplar": false,
-          "expr": "wind_dir_deg",
-          "hide": true,
-          "instant": true,
-          "interval": "",
-          "legendFormat": "Wind Direction",
-          "range": false,
-          "refId": "A"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "cfdp4vfp6uxoge"
-          },
-          "editorMode": "code",
-          "exemplar": false,
-          "expr": "avg_over_time(wind_kmh[$__range])",
-          "instant": false,
-          "legendFormat": "Avg Windspeed (km/h)",
-          "range": true,
-          "refId": "B"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "cfdp4vfp6uxoge"
-          },
-          "editorMode": "code",
-          "exemplar": false,
-          "expr": "max_over_time(wind_kmh[$__range])",
-          "instant": false,
-          "legendFormat": "Max Windspeed (km/h)",
-          "range": true,
-          "refId": "C"
-        }
-      ],
-      "title": "",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "P4169E866C3094E38"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
             "mode": "continuous-GrYlRd"
           },
           "custom": {
@@ -1516,10 +1364,10 @@
         ]
       },
       "gridPos": {
-        "h": 9,
+        "h": 8,
         "w": 12,
         "x": 12,
-        "y": 25
+        "y": 18
       },
       "id": 13,
       "options": {
@@ -1767,59 +1615,7 @@
         "type": "prometheus",
         "uid": "P4169E866C3094E38"
       },
-      "fieldConfig": {
-        "defaults": {},
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 5,
-        "x": 0,
-        "y": 26
-      },
-      "id": 5,
-      "options": {
-        "apparentWindColor": "red",
-        "apparentWindDirField": "wind_dir_deg",
-        "apparentWindSpdField": "",
-        "apparentWindSpdUom": "kts",
-        "bezelColor": "transparent",
-        "dialColor": "#00000000",
-        "headingField": "",
-        "needleColor": "red",
-        "needlePng": "",
-        "needleSvg": "",
-        "needleType": "arrow",
-        "rotationMode": "rotate-needle",
-        "showHeadingValue": false,
-        "showLabels": true,
-        "tailColor": "gray",
-        "textColor": "text",
-        "trueWindColor": "blue",
-        "trueWindDirField": "",
-        "trueWindSpdField": "",
-        "trueWindSpdUom": "kts"
-      },
-      "pluginVersion": "2.1.3",
-      "targets": [
-        {
-          "editorMode": "code",
-          "exemplar": false,
-          "expr": "wind_dir_deg",
-          "instant": true,
-          "legendFormat": "__auto",
-          "range": false,
-          "refId": "A"
-        }
-      ],
-      "title": "",
-      "type": "oceandatatools-compass-panel"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "P4169E866C3094E38"
-      },
+      "description": "SPS30 mass concentrations. Dashed lines = EPA 2024 PM2.5 category breakpoints (µg/m³): 9.1 Moderate · 35.5 sensitive groups · 55.5 unhealthy-for-everyone · 125.5 very unhealthy · 225.5 hazardous. Official categories apply to 24-h means; PM1.0/PM4 are informational sizes.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1896,7 +1692,7 @@
         "h": 9,
         "w": 24,
         "x": 0,
-        "y": 34
+        "y": 26
       },
       "id": 8,
       "options": {
@@ -1935,26 +1731,28 @@
         }
       ],
       "title": "Particulate Matter (Air Quality) %",
-      "type": "timeseries",
-      "description": "SPS30 mass concentrations. Dashed lines = EPA 2024 PM2.5 category breakpoints (\u00b5g/m\u00b3): 9.1 Moderate \u00b7 35.5 sensitive groups \u00b7 55.5 unhealthy-for-everyone \u00b7 125.5 very unhealthy \u00b7 225.5 hazardous. Official categories apply to 24-h means; PM1.0/PM4 are informational sizes."
+      "type": "timeseries"
     },
     {
       "datasource": {
         "type": "prometheus",
         "uid": "P4169E866C3094E38"
       },
-      "description": "Live AQI from PM2.5 (EPA 2024 breakpoints, instantaneous \u2014 official AQI uses a 24-h mean, so treat this as a dial, not an advisory).",
+      "description": "Live AQI from PM2.5 (EPA 2024 breakpoints, instantaneous — official AQI uses a 24-h mean, so treat this as a dial, not an advisory).",
       "fieldConfig": {
         "defaults": {
-          "min": 0,
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
           "max": 300,
-          "unit": "none",
+          "min": 0,
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
                 "color": "green",
-                "value": null
+                "value": 0
               },
               {
                 "color": "yellow",
@@ -1978,9 +1776,7 @@
               }
             ]
           },
-          "color": {
-            "mode": "thresholds"
-          }
+          "unit": "none"
         },
         "overrides": []
       },
@@ -1988,10 +1784,13 @@
         "h": 8,
         "w": 8,
         "x": 0,
-        "y": 43
+        "y": 35
       },
       "id": 18,
       "options": {
+        "minVizHeight": 75,
+        "minVizWidth": 75,
+        "orientation": "auto",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -1999,11 +1798,11 @@
           "fields": "",
           "values": false
         },
-        "orientation": "auto",
         "showThresholdLabels": false,
         "showThresholdMarkers": true,
         "sizing": "auto"
       },
+      "pluginVersion": "12.4.0",
       "targets": [
         {
           "datasource": {
@@ -2021,49 +1820,233 @@
       "type": "gauge"
     },
     {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "P4169E866C3094E38"
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
       },
-      "type": "text",
       "gridPos": {
         "h": 8,
         "w": 16,
         "x": 8,
-        "y": 43
+        "y": 35
       },
       "id": 19,
       "options": {
-        "mode": "markdown",
-        "content": "### Reading the dial\n| \u00b5g/m\u00b3 PM2.5 | AQI | What to do |\n|---|---|---|\n| 0 \u2013 9 | 0\u201350 **Good** | island air, breathe easy |\n| 9.1 \u2013 35.4 | 51\u2013100 **Moderate** | fine; sensitive types take it easy |\n| 35.5 \u2013 55.4 | 101\u2013150 **USG** | asthma/heart/kids/elders: less time outside |\n| 55.5 \u2013 125.4 | 151\u2013200 **Unhealthy** | everybody inside, windows shut |\n| 125.5 \u2013 225.4 | 201\u2013300 **Very unhealthy** | serious smoke event |\n| 225.5+ | 301+ **Hazardous** | sealed up, N95 to move between buildings |\n\n*Instant AQI on a 1-second sensor, not the official 24-h average \u2014 short spikes (stove, neighbor's burn, downwind dust) hit the dial first and clear fast. Alerts fire on 10-min means at 35.4 / 55.4 / 225.4.*"
-      }
+        "code": {
+          "language": "plaintext",
+          "showLineNumbers": false,
+          "showMiniMap": false
+        },
+        "content": "### Reading the dial\n| µg/m³ PM2.5 | AQI | What to do |\n|---|---|---|\n| 0 – 9 | 0–50 **Good** | island air, breathe easy |\n| 9.1 – 35.4 | 51–100 **Moderate** | fine; sensitive types take it easy |\n| 35.5 – 55.4 | 101–150 **USG** | asthma/heart/kids/elders: less time outside |\n| 55.5 – 125.4 | 151–200 **Unhealthy** | everybody inside, windows shut |\n| 125.5 – 225.4 | 201–300 **Very unhealthy** | serious smoke event |\n| 225.5+ | 301+ **Hazardous** | sealed up, N95 to move between buildings |\n\n*Instant AQI on a 1-second sensor, not the official 24-h average — short spikes (stove, neighbor's burn, downwind dust) hit the dial first and clear fast. Alerts fire on 10-min means at 35.4 / 55.4 / 225.4.*",
+        "mode": "markdown"
+      },
+      "pluginVersion": "12.4.0",
+      "title": "",
+      "type": "text"
     },
     {
       "datasource": {
         "type": "prometheus",
         "uid": "P4169E866C3094E38"
       },
-      "type": "timeseries",
-      "description": "Rain in (tips per 3h, bars, right axis) vs corrected tank level (%, line, left axis). Healthy capture ~0.24 tank-points/tip (40-day calibration). Rain bars that DON'T bend the line up = clogged gutter, stuck first-flush, or the clean-out valve whispering. MissedRainCapture alerts on the same idea.",
-      "gridPos": {
-        "h": 10,
-        "w": 24,
-        "x": 0,
-        "y": 51
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "displayName": "Water Tank",
+          "fieldMinMax": false,
+          "mappings": [],
+          "min": 0,
+          "thresholds": {
+            "mode": "percentage",
+            "steps": [
+              {
+                "color": "red",
+                "value": 0
+              },
+              {
+                "color": "yellow",
+                "value": 10
+              },
+              {
+                "color": "green",
+                "value": 50
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
       },
-      "id": 20,
-      "title": "Rain In vs Tank Up (capture check)",
+      "gridPos": {
+        "h": 8,
+        "w": 4,
+        "x": 0,
+        "y": 43
+      },
+      "id": 14,
+      "options": {
+        "minVizHeight": 75,
+        "minVizWidth": 75,
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true,
+        "sizing": "auto"
+      },
+      "pluginVersion": "12.4.0",
       "targets": [
+        {
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "weather:rain_depth_percent",
+          "instant": true,
+          "legendFormat": "% of tank full",
+          "range": false,
+          "refId": "A"
+        },
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "P4169E866C3094E38"
+            "uid": "cfdp4vfp6uxoge"
           },
           "editorMode": "code",
-          "expr": "delta(rain_tips_total{job=\"weather\"}[3h])",
-          "legendFormat": "rain tips / 3h",
+          "expr": "avg_over_time(voltage_v[5m])",
+          "hide": true,
+          "legendFormat": "__auto",
+          "range": true,
+          "refId": "B"
+        }
+      ],
+      "title": "",
+      "type": "gauge"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "P4169E866C3094E38"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "axisSoftMax": 100,
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 20,
+            "gradientMode": "opacity",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "showValues": false,
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "fieldMinMax": false,
+          "mappings": [],
+          "min": 0,
+          "thresholds": {
+            "mode": "percentage",
+            "steps": [
+              {
+                "color": "transparent",
+                "value": 0
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "blue",
+                  "mode": "shades"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 10,
+        "x": 4,
+        "y": 43
+      },
+      "id": 7,
+      "options": {
+        "legend": {
+          "calcs": [
+            "diffperc"
+          ],
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "12.4.0",
+      "targets": [
+        {
+          "editorMode": "code",
+          "expr": "(voltage_v - .52)/1 * 100 > 0",
+          "hide": true,
+          "legendFormat": "% of tank full",
           "range": true,
           "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cfdp4vfp6uxoge"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(voltage_v[5m])",
+          "hide": true,
+          "legendFormat": "__auto",
+          "range": true,
+          "refId": "B"
         },
         {
           "datasource": {
@@ -2072,36 +2055,270 @@
           },
           "editorMode": "code",
           "expr": "weather:rain_depth_percent",
-          "legendFormat": "tank %",
+          "legendFormat": "% of tank full",
           "range": true,
-          "refId": "B"
+          "refId": "C"
         }
       ],
+      "title": "Water Tank Pressure (V to %}",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "P4169E866C3094E38"
+      },
       "fieldConfig": {
         "defaults": {
+          "color": {
+            "fixedColor": "blue",
+            "mode": "fixed"
+          },
           "custom": {
-            "drawStyle": "line",
-            "lineWidth": 2,
-            "fillOpacity": 8,
-            "showPoints": "never",
-            "spanNulls": true,
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
             "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 32,
+            "gradientMode": "opacity",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "showValues": false,
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
             "thresholdsStyle": {
               "mode": "off"
             }
           },
+          "mappings": [],
+          "noValue": "No Rain",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": 0
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "custom.drawStyle",
+                "value": "bars"
+              },
+              {
+                "id": "custom.axisSoftMin",
+                "value": 0
+              },
+              {
+                "id": "custom.axisSoftMax",
+                "value": 0.279
+              },
+              {
+                "id": "custom.axisPlacement",
+                "value": "hidden"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "#605c5ce6",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "solid"
+                }
+              },
+              {
+                "id": "custom.lineInterpolation",
+                "value": "smooth"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Tips"
+            },
+            "properties": [
+              {
+                "id": "custom.drawStyle",
+                "value": "bars"
+              },
+              {
+                "id": "custom.axisPlacement",
+                "value": "hidden"
+              },
+              {
+                "id": "custom.axisSoftMin",
+                "value": 0
+              },
+              {
+                "id": "custom.axisSoftMax",
+                "value": 0.28
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 10,
+        "x": 14,
+        "y": 43
+      },
+      "id": 2,
+      "interval": "30s",
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "12.4.0",
+      "targets": [
+        {
+          "editorMode": "code",
+          "expr": "increase(rain_mm_total[$__interval]) > 0 or increase(rain_tips_total[$__interval] * .011 ) ",
+          "legendFormat": "Tips",
+          "range": true,
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cfdp4vfp6uxoge"
+          },
+          "editorMode": "code",
+          "expr": "(rain_mm_total[30s]) or ((rain_tips_total[30s]) * 0.011)",
+          "legendFormat": "Rainfall mm accumulation",
+          "range": true,
+          "refId": "B"
+        }
+      ],
+      "title": "Rain Precipitation (mm)",
+      "transformations": [
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "Rainfall cumulative accumulation",
+            "cumulative": {
+              "field": "Tips",
+              "reducer": "sum"
+            },
+            "mode": "cumulativeFunctions",
+            "reduce": {
+              "reducer": "sum"
+            },
+            "replaceFields": true
+          }
+        }
+      ],
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "P4169E866C3094E38"
+      },
+      "description": "Rain in (tips per 3h, bars, right axis) vs corrected tank level (%, line, left axis). Healthy capture ~0.24 tank-points/tip (40-day calibration). Rain bars that DON'T bend the line up = clogged gutter, stuck first-flush, or the clean-out valve whispering. MissedRainCapture alerts on the same idea.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "color": "#7eb26d",
+            "mode": "fixed"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 8,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "showValues": false,
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
                 "color": "green",
-                "value": null
+                "value": 0
               }
             ]
-          },
-          "color": {
-            "mode": "fixed",
-            "color": "#7eb26d"
           }
         },
         "overrides": [
@@ -2134,8 +2351,8 @@
               {
                 "id": "color",
                 "value": {
-                  "mode": "fixed",
-                  "color": "rgba(56, 189, 248, 0.55)"
+                  "color": "rgba(56, 189, 248, 0.55)",
+                  "mode": "fixed"
                 }
               },
               {
@@ -2173,94 +2390,64 @@
               {
                 "id": "color",
                 "value": {
-                  "mode": "fixed",
-                  "color": "#7eb26d"
+                  "color": "#7eb26d",
+                  "mode": "fixed"
                 }
               }
             ]
           }
         ]
       },
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 51
+      },
+      "id": 20,
       "options": {
         "legend": {
-          "displayMode": "table",
-          "placement": "bottom",
           "calcs": [
             "lastNotNull",
             "sum"
-          ]
+          ],
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
         },
         "tooltip": {
+          "hideZeros": false,
           "mode": "multi",
           "sort": "desc"
         }
-      }
-    },
-    {
-      "type": "geomap",
-      "title": "Vog Transport \u2014 Kilauea \u2192 Volcano Village (live wind)",
-      "description": "Cone = downwind transport path from Halema'uma'u (wind_dir + 180\u00b0), length scales with speed, computed live at vog.neuromancer.home.arpa (aloha). Red centerline = cone currently covers the village. Refresh follows dashboard interval.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "P4169E866C3094E38"
       },
-      "gridPos": {
-        "h": 12,
-        "w": 24,
-        "x": 0,
-        "y": 61
-      },
-      "id": 21,
-      "options": {
-        "basemap": {
-          "name": "Layer: Dark",
-          "type": "layer",
-          "config": {}
+      "pluginVersion": "12.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "P4169E866C3094E38"
+          },
+          "editorMode": "code",
+          "expr": "delta(rain_tips_total{job=\"weather\"}[3h])",
+          "legendFormat": "rain tips / 3h",
+          "range": true,
+          "refId": "A"
         },
-        "view": {
-          "id": "coords",
-          "allLayers": false,
-          "lat": 19.417,
-          "lon": -155.262,
-          "zoom": 9.5
-        },
-        "layers": [
-          {
-            "type": "geojson",
-            "properties": {
-              "url": "https://vog.neuromancer.home.arpa/wind-cone.geojson"
-            },
-            "style": {
-              "color": {
-                "mode": "fixed",
-                "color": "rgba(255, 106, 61, 0.9)"
-              },
-              "fillOpacity": 32,
-              "lineWidth": 2,
-              "symbol": "circle",
-              "size": {
-                "config": 7,
-                "field": "name"
-              }
-            },
-            "enabled": true
-          }
-        ],
-        "tooltips": [
-          {
-            "properties": [
-              "name",
-              "label",
-              "speed_kmh",
-              "impact"
-            ]
-          }
-        ]
-      },
-      "fieldConfig": {
-        "defaults": {},
-        "overrides": []
-      }
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "P4169E866C3094E38"
+          },
+          "editorMode": "code",
+          "expr": "weather:rain_depth_percent",
+          "legendFormat": "tank %",
+          "range": true,
+          "refId": "B"
+        }
+      ],
+      "title": "Rain In vs Tank Up (capture check)",
+      "type": "timeseries"
     }
   ],
   "preload": true,
@@ -2272,8 +2459,8 @@
       {
         "allowCustomValue": false,
         "current": {
-          "text": "18.54",
-          "value": "18.54"
+          "text": "12.93",
+          "value": "12.93"
         },
         "datasource": {
           "type": "prometheus",
@@ -2298,8 +2485,8 @@
       {
         "allowCustomValue": false,
         "current": {
-          "text": "",
-          "value": ""
+          "text": "100",
+          "value": "100"
         },
         "datasource": {
           "type": "prometheus",
@@ -2323,8 +2510,8 @@
       },
       {
         "current": {
-          "text": "65.372",
-          "value": "65.372"
+          "text": "55.274",
+          "value": "55.274"
         },
         "datasource": {
           "type": "prometheus",
@@ -2346,8 +2533,8 @@
       },
       {
         "current": {
-          "text": "65.37",
-          "value": "65.37"
+          "text": "55.27",
+          "value": "55.27"
         },
         "datasource": {
           "type": "prometheus",
@@ -2378,6 +2565,5 @@
   "title": "Weather",
   "uid": "ads7qvx",
   "version": 8,
-  "weekStart": "",
-  "alertAnnotations": true
+  "weekStart": ""
 }
