@@ -2551,12 +2551,12 @@
           "uid": "P4169E866C3094E38"
         },
         "query": {
-          "query": "clamp_max(clamp_min(round(last_over_time(weather:rain_depth_percent[6h])), 0), 100)",
+          "query": "clamp_max(clamp_min(round(weather:rain_depth_percent), 0), 100)",
           "refId": "tank_value"
         },
         "definition": "tank level at range end, rounded",
         "refresh": 1,
-        "regex": "",
+        "regex": "/.*\\}\\s+(\\d+)/",
         "hide": 2,
         "multi": false,
         "includeAll": false,
@@ -2565,7 +2565,9 @@
           "value": "92"
         },
         "skipUrlSync": false,
-        "options": []
+        "options": [],
+        "format": 2,
+        "instant": true
       }
     ]
   },
