@@ -818,7 +818,7 @@
         "type": "prometheus",
         "uid": "P4169E866C3094E38"
       },
-      "description": "Cone = downwind transport from Halema'uma'u (wind_dir + 180), length scales with wind speed; red centerline when it covers Volcano Village. TIME TRAVEL: URL passes ?at=${__to} \u2014 the cone shows where wind pointed at the END of the selected time range (if the layer ever breaks, Grafana stopped interpolating URL vars: strip '?at=${__to:int}' from Layer 1 src).",
+      "description": "Cone = downwind transport from Halema'uma'u, length scales with wind. Published every 5 min by neuromancer-live-sync to GitHub (globally trusted cert \u2014 works on any device without the home CA). LAN live+time-travel original: vog.neuromancer.home.arpa/wind-cone.geojson?at=<ts>.",
       "fieldConfig": {
         "defaults": {
           "custom": {
@@ -956,7 +956,7 @@
                   }
                 }
               ],
-              "src": "https://vog.neuromancer.home.arpa/wind-cone.geojson?at=${__to:int}",
+              "src": "https://raw.githubusercontent.com/rob-hamnett/neuromancer-live/live/wind-cone.geojson",
               "style": {
                 "color": {
                   "fixed": "#FF9830"
@@ -2453,7 +2453,7 @@
     {
       "type": "volkovlabs-image-panel",
       "title": "Water Tank Level",
-      "description": "Live pixel chemtainer at the END of the selected time range (?at=${__to}, last value in range like a stat panel, 24h last_over_time fallback across gaps). Top darkens as tank drops; animated pixel waterline; % baked in; red under 20.",
+      "description": "Pixel chemtainer, published to GitHub every 5 min (device-trust free). Freshness <= 5 min + CDN 5 min. LAN time-travel original: vog.neuromancer.home.arpa/tankscreen.svg?at=<ts>.",
       "id": 22,
       "gridPos": {
         "h": 10,
@@ -2496,7 +2496,7 @@
             "uid": "P4169E866C3094E38"
           },
           "editorMode": "code",
-          "expr": "label_replace(weather:rain_depth_percent, \"src\", \"https://vog.neuromancer.home.arpa/tankscreen.svg?at=${__to:int}\", \"job\", \".+\")",
+          "expr": "label_replace(weather:rain_depth_percent, \"src\", \"https://raw.githubusercontent.com/rob-hamnett/neuromancer-live/live/tankscreen.svg\", \"job\", \".+\")",
           "format": "table",
           "instant": true,
           "legendFormat": "__auto",
@@ -2626,6 +2626,6 @@
   "timezone": "browser",
   "title": "Weather",
   "uid": "ads7qvx",
-  "version": 14,
+  "version": 15,
   "weekStart": ""
 }
