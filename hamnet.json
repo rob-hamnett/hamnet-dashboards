@@ -155,7 +155,7 @@
           "refId": "A"
         }
       ],
-      "title": "Temperature - $temp_f_short°F",
+      "title": "Temperature - $temp_f_short\u00b0F",
       "type": "timeseries"
     },
     {
@@ -1924,6 +1924,106 @@
       ],
       "title": "Particulate Matter (Air Quality) %",
       "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "P4169E866C3094E38"
+      },
+      "description": "Live AQI from PM2.5 (EPA 2024 breakpoints, instantaneous \u2014 official AQI uses a 24-h mean, so treat this as a dial, not an advisory).",
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "max": 300,
+          "unit": "none",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 51
+              },
+              {
+                "color": "orange",
+                "value": 101
+              },
+              {
+                "color": "red",
+                "value": 151
+              },
+              {
+                "color": "purple",
+                "value": 201
+              },
+              {
+                "color": "#7a0c0e",
+                "value": 301
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 43
+      },
+      "id": 18,
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "auto",
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true,
+        "sizing": "auto"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "P4169E866C3094E38"
+          },
+          "editorMode": "code",
+          "expr": "weather:aqi_pm25",
+          "legendFormat": "AQI",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Air Quality Index (PM2.5, live)",
+      "type": "gauge"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "P4169E866C3094E38"
+      },
+      "type": "text",
+      "gridPos": {
+        "h": 8,
+        "w": 16,
+        "x": 8,
+        "y": 43
+      },
+      "id": 19,
+      "options": {
+        "mode": "markdown",
+        "content": "### Reading the dial\n| \u00b5g/m\u00b3 PM2.5 | AQI | What to do |\n|---|---|---|\n| 0 \u2013 9 | 0\u201350 **Good** | island air, breathe easy |\n| 9.1 \u2013 35.4 | 51\u2013100 **Moderate** | fine; sensitive types take it easy |\n| 35.5 \u2013 55.4 | 101\u2013150 **USG** | asthma/heart/kids/elders: less time outside |\n| 55.5 \u2013 125.4 | 151\u2013200 **Unhealthy** | everybody inside, windows shut |\n| 125.5 \u2013 225.4 | 201\u2013300 **Very unhealthy** | serious smoke event |\n| 225.5+ | 301+ **Hazardous** | sealed up, N95 to move between buildings |\n\n*Instant AQI on a 1-second sensor, not the official 24-h average \u2014 short spikes (stove, neighbor's burn, downwind dust) hit the dial first and clear fast. Alerts fire on 10-min means at 35.4 / 55.4 / 225.4.*"
+      }
     }
   ],
   "preload": true,
@@ -2040,6 +2140,6 @@
   "timezone": "browser",
   "title": "Weather",
   "uid": "ads7qvx",
-  "version": 3,
+  "version": 4,
   "weekStart": ""
 }
