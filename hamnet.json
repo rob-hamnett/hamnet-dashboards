@@ -818,7 +818,7 @@
         "type": "prometheus",
         "uid": "P4169E866C3094E38"
       },
-      "description": "Cone = downwind transport from Halema'uma'u, length scales with wind. Published every 5 min by neuromancer-live-sync to GitHub (globally trusted cert — works on any device without the home CA). LAN live+time-travel original: vog.neuromancer.home.arpa/wind-cone.geojson?at=<ts>.",
+      "description": "Live cone + 12 h ghost tape (?trail=720/30): each faded cone is one moment, oldest faintest; hover a cone for HH:MM + state, red = plume over house or calm pooling THEN. Published every 5 min by neuromancer-live-sync (globally trusted GitHub — works on any device without the home CA). Rollback: point src at wind-cone.geojson. LAN originals: ?at=<ts> time travel, ?trail=off or =window/step.",
       "fieldConfig": {
         "defaults": {
           "custom": {
@@ -1073,7 +1073,7 @@
                   }
                 }
               ],
-              "src": "https://raw.githubusercontent.com/rob-hamnett/neuromancer-live/live/wind-cone.geojson",
+              "src": "https://raw.githubusercontent.com/rob-hamnett/neuromancer-live/live/wind-cone-day.geojson",
               "style": {
                 "color": {
                   "fixed": "#FF9830"
