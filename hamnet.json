@@ -2451,9 +2451,9 @@
       "type": "timeseries"
     },
     {
-      "type": "image",
+      "type": "volkovlabs-image-panel",
       "title": "Water Tank Level",
-      "description": "Live pixel chemtainer: dark zone = empty headspace, cyan line = water level, red % under 20. Rendered by aloha from weather:rain_depth_percent.",
+      "description": "Business Media panel fed by a string field carrying the live pixel-tank SVG URL (aloha /tankscreen.svg): top darkens as tank drops, cyan waterline, % baked in, red under 20.",
       "id": 22,
       "gridPos": {
         "h": 10,
@@ -2462,10 +2462,54 @@
         "y": 61
       },
       "options": {
-        "content": "",
-        "alt": "tank level",
-        "url": "https://vog.neuromancer.home.arpa/tankscreen.svg"
-      }
+        "mediaSources": [
+          {
+            "id": "tanksrc",
+            "type": "image",
+            "field": "src",
+            "refId": "A"
+          }
+        ],
+        "scale": "pixelated",
+        "autoPlay": true,
+        "controls": false,
+        "toolbar": false,
+        "heightMode": "auto",
+        "widthMode": "auto",
+        "noResultsMessage": "tank sensor offline...",
+        "description": "",
+        "buttons": [],
+        "height": 0,
+        "heightName": "",
+        "infinityPlay": false,
+        "autoPlayInfinity": false,
+        "pdfToolbar": true,
+        "width": 0,
+        "widthName": "",
+        "zoomType": "default"
+      },
+      "pluginVersion": "7.3.4",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "P4169E866C3094E38"
+          },
+          "editorMode": "code",
+          "expr": "label_replace(weather:rain_depth_percent, \"src\", \"https://vog.neuromancer.home.arpa/tankscreen.svg\", \"job\", \".+\")",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "__auto",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "labelsToFields",
+          "options": {}
+        }
+      ]
     }
   ],
   "preload": true,
@@ -2582,6 +2626,6 @@
   "timezone": "browser",
   "title": "Weather",
   "uid": "ads7qvx",
-  "version": 12,
+  "version": 13,
   "weekStart": ""
 }
