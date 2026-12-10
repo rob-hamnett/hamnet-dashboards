@@ -2552,7 +2552,8 @@
         },
         "query": {
           "query": "clamp_max(clamp_min(round(weather:rain_depth_percent), 0), 100)",
-          "refId": "tank_value"
+          "refId": "tank_value",
+          "queryType": "instantQuery"
         },
         "definition": "tank level at range end, rounded",
         "refresh": 1,
@@ -2565,9 +2566,7 @@
           "value": "92"
         },
         "skipUrlSync": false,
-        "options": [],
-        "format": 2,
-        "instant": true
+        "options": []
       }
     ]
   },
