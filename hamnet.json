@@ -818,7 +818,7 @@
         "type": "prometheus",
         "uid": "P4169E866C3094E38"
       },
-      "description": "Cone = downwind transport from Halema'uma'u, length scales with wind. Published every 5 min by neuromancer-live-sync to GitHub (globally trusted cert — works on any device without the home CA). LAN live+time-travel original: vog.neuromancer.home.arpa/wind-cone.geojson?at=<ts>.",
+      "description": "Cone = downwind transport from Halema'uma'u (EWMA-smoothed anemometer + Gaussian plume). Follows the dashboard TIME PICKER: $cone_at = floor(time()) re-evaluated on time-range change, so zooming to yesterday 2 pm shows the cone as the anemometer saw it then (calm = red pooling circle). Rollback: src back to https://raw.githubusercontent.com/rob-hamnett/neuromancer-live/live/wind-cone.geojson.",
       "fieldConfig": {
         "defaults": {
           "custom": {
@@ -1073,7 +1073,7 @@
                   }
                 }
               ],
-              "src": "https://raw.githubusercontent.com/rob-hamnett/neuromancer-live/live/wind-cone.geojson",
+              "src": "https://vog.neuromancer.home.arpa/wind-cone.geojson?at=${cone_at}",
               "style": {
                 "color": {
                   "fixed": "#FF9830"
@@ -2564,6 +2564,32 @@
   "tags": [],
   "templating": {
     "list": [
+      {
+        "allowCustomValue": false,
+        "current": {
+          "text": "1796949000",
+          "value": "1796949000"
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "P4169E866C3094E38"
+        },
+        "definition": "query_result(floor(time()))",
+        "hide": 2,
+        "includeAll": false,
+        "name": "cone_at",
+        "options": [],
+        "query": {
+          "qryType": 3,
+          "query": "query_result(floor(time()))",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 2,
+        "regex": "^{.*}.(\\d{9,12}).*",
+        "regexApplyTo": "value",
+        "staticOptions": [],
+        "type": "query"
+      },
       {
         "allowCustomValue": false,
         "current": {
