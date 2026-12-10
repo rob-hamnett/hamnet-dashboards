@@ -1838,7 +1838,7 @@
           "language": "markdown"
         },
         "summary": false,
-        "scrollbarWidth": 6
+        "scroll": true
       },
       "pluginVersion": "12.4.0",
       "title": "Reading the dial",
@@ -2565,6 +2565,6 @@
   "timezone": "browser",
   "title": "Weather",
   "uid": "ads7qvx",
-  "version": 10,
+  "version": 11,
   "weekStart": ""
 }
