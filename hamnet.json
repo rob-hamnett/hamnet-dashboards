@@ -2449,6 +2449,23 @@
       ],
       "title": "Rain In vs Tank Up (capture check)",
       "type": "timeseries"
+    },
+    {
+      "type": "image",
+      "title": "Water Tank Level",
+      "description": "Live pixel chemtainer: dark zone = empty headspace, cyan line = water level, red % under 20. Rendered by aloha from weather:rain_depth_percent.",
+      "id": 22,
+      "gridPos": {
+        "h": 10,
+        "w": 6,
+        "x": 18,
+        "y": 61
+      },
+      "options": {
+        "content": "",
+        "alt": "tank level",
+        "url": "https://vog.neuromancer.home.arpa/tankscreen.svg"
+      }
     }
   ],
   "preload": true,
@@ -2565,6 +2582,6 @@
   "timezone": "browser",
   "title": "Weather",
   "uid": "ads7qvx",
-  "version": 11,
+  "version": 12,
   "weekStart": ""
 }
