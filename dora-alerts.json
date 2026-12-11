@@ -1,0 +1,477 @@
+{
+  "uid": "dora-alerts",
+  "title": "Dora Alert Cam \u2014 Firing Alerts",
+  "tags": [
+    "alerts",
+    "dora"
+  ],
+  "timezone": "browser",
+  "refresh": "1m",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Firing alerts",
+      "gridPos": {
+        "h": 3,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "datasource": {
+        "type": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "instant": true,
+          "range": false,
+          "expr": "count(ALERTS{alertstate=\"firing\"}) or vector(0)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 3
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "noValue": "0 \u2014 all clear"
+      }
+    },
+    {
+      "id": 2,
+      "type": "table",
+      "title": "Firing \u2014 pick one",
+      "gridPos": {
+        "h": 16,
+        "w": 8,
+        "x": 0,
+        "y": 4
+      },
+      "datasource": {
+        "type": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "expr": "ALERTS{alertstate=\"firing\"}"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "labelsToFields",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "__name__": true,
+              "alertstate": true,
+              "alertgroup": true,
+              "job": true,
+              "location": true,
+              "mfg": true,
+              "sensor": true,
+              "size": true,
+              "addr": true,
+              "Value": true,
+              "Value #A": true,
+              "category": true
+            },
+            "renameByName": {
+              "alertname": "Alert",
+              "severity": "Severity",
+              "instance": "Instance"
+            },
+            "indexByName": {
+              "Alert": 0,
+              "Severity": 1,
+              "Instance": 2
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "center",
+            "cellOptions": {
+              "type": "auto"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Alert"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 230
+              },
+              {
+                "id": "custom.align",
+                "value": "left"
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Focus this alert",
+                    "url": "/d/dora-alerts?var-alert=${__data.fields.Alert}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Severity"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "critical": {
+                        "color": "red",
+                        "index": 0,
+                        "text": "CRIT"
+                      },
+                      "warning": {
+                        "color": "orange",
+                        "index": 1,
+                        "text": "WARN"
+                      },
+                      "info": {
+                        "color": "blue",
+                        "index": 2,
+                        "text": "INFO"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [],
+          "fields": "",
+          "countRows": false
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "alertlist",
+      "title": "Alerts \u2014 $alert",
+      "gridPos": {
+        "h": 16,
+        "w": 8,
+        "x": 8,
+        "y": 4
+      },
+      "datasource": {
+        "type": "prometheus"
+      },
+      "options": {
+        "alertInstanceLabelFilter": "{alertname=~\"$alert\"}",
+        "alertName": "",
+        "dashboardAlert": false,
+        "maxItems": 50,
+        "minGroupHeight": 25,
+        "sortOrder": "ascending"
+      }
+    },
+    {
+      "id": 4,
+      "type": "text",
+      "title": "Dora, reporting",
+      "gridPos": {
+        "h": 16,
+        "w": 8,
+        "x": 16,
+        "y": 4
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "<div style=\"text-align:center\"><img src=\"${caturl}\" height=\"340\" style=\"border-radius:18px;box-shadow:0 4px 28px rgba(0,0,0,.5)\"><br><span style=\"color:#9aa;font-size:13px\">station: <b>$alert</b></span></div>"
+      }
+    },
+    {
+      "id": 3,
+      "type": "table",
+      "title": "The Dora Roster \u2014 who covers what",
+      "description": "Standing roster of the alert mascots. Firing counts live vmalert alerts per category; clicking a name opens Grafana's alerting UI filtered to that category.",
+      "gridPos": {
+        "h": 11,
+        "w": 24,
+        "x": 0,
+        "y": 20
+      },
+      "datasource": {
+        "type": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "expr": "label_replace(label_replace(label_replace(label_replace((count(ALERTS{alertstate=\"firing\",alertname=~\"(?i).*(wind|gust|blowout|breeze|tropical).*\"}) or on() vector(0)), \"cat\", \"Wind\", \"\", \"\"), \"dora\", \"<img src='https://raw.githubusercontent.com/rob-hamnett/dora-gifs/main/windy_cat_small.gif' height='150' style='border-radius:10px'>\", \"\", \"\"), \"desc\", \"Wind Advisory / High Wind Warning tiers, blowout nights, tropical-force gusts, smoke-pool calm\", \"\", \"\"), \"rx\", \"(?i).*(wind|gust|blowout|breeze|tropical).*\", \"\", \"\") or label_replace(label_replace(label_replace(label_replace((count(ALERTS{alertstate=\"firing\",alertname=~\"(?i).*(rain|water|tank|catchment|pump|flood|leak|depth).*\"}) or on() vector(0)), \"cat\", \"Rain / Water\", \"\", \"\"), \"dora\", \"<img src='https://raw.githubusercontent.com/rob-hamnett/dora-gifs/main/rainy_cat.gif' height='150' style='border-radius:10px'>\", \"\", \"\"), \"desc\", \"Rain events, tank level & catchment, pumps, floods and leaks\", \"\", \"\"), \"rx\", \"(?i).*(rain|water|tank|catchment|pump|flood|leak|depth).*\", \"\", \"\") or label_replace(label_replace(label_replace(label_replace((count(ALERTS{alertstate=\"firing\",alertname=~\"(?i).*(air|quality|aqi|pm|smoke|vog|gas|voc|co2|hco|methane|odor).*\"}) or on() vector(0)), \"cat\", \"Air Quality\", \"\", \"\"), \"dora\", \"<img src='https://raw.githubusercontent.com/rob-hamnett/dora-gifs/main/gasmask_cat.gif' height='150' style='border-radius:10px'>\", \"\", \"\"), \"desc\", \"PM2.5 / AQI tiers, smoke, vog, VOC and gas sensors\", \"\", \"\"), \"rx\", \"(?i).*(air|quality|aqi|pm|smoke|vog|gas|voc|co2|hco|methane|odor).*\", \"\", \"\") or label_replace(label_replace(label_replace(label_replace((count(ALERTS{alertstate=\"firing\",alertname!~\"(?i).*(wind|gust|blowout|breeze|tropical|rain|water|tank|catchment|pump|flood|leak|depth|air|quality|aqi|pm|smoke|vog|gas|voc|co2|hco|methane|odor).*\"}) or on() vector(0)), \"cat\", \"Technical\", \"\", \"\"), \"dora\", \"<img src='https://raw.githubusercontent.com/rob-hamnett/dora-gifs/main/technical_problem_cat.gif' height='150' style='border-radius:10px'>\", \"\", \"\"), \"desc\", \"Everything else: nodes down, disk, capture health, sensor failures\", \"\", \"\"), \"rx\", \"(?i).*\", \"\", \"\")"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "labelsToFields",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "__name__": true,
+              "rx": true
+            },
+            "renameByName": {
+              "cat": "Category",
+              "dora": "Dora",
+              "Value": "Firing",
+              "desc": "Covers"
+            },
+            "indexByName": {
+              "Category": 0,
+              "Dora": 1,
+              "Firing": 2,
+              "Covers": 3
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "center",
+            "cellOptions": {
+              "type": "auto"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Dora"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "markdown",
+                  "options": {
+                    "dynamicHeight": true,
+                    "wrap": true
+                  }
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 200
+              },
+              {
+                "id": "custom.align",
+                "value": "center"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Category"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 160
+              },
+              {
+                "id": "custom.align",
+                "value": "left"
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Rules for this category",
+                    "url": "/alerting/list?parser=lucene&query=(alertname%20=~%20%22${__data.fields.rx}%22)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Firing"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 100
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "0": {
+                        "text": "all clear",
+                        "index": 0
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "footer": {
+          "show": false,
+          "reducer": [],
+          "fields": "",
+          "countRows": false
+        },
+        "cellHeight": "lg"
+      }
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "alert",
+        "label": "Alert",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus"
+        },
+        "query": {
+          "query": "label_values(ALERTS{alertstate=\"firing\"}, alertname)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 1,
+        "includeAll": false,
+        "multi": false,
+        "sort": 1,
+        "current": {
+          "text": "AllClear",
+          "value": "AllClear",
+          "selected": true
+        },
+        "hide": 0
+      },
+      {
+        "name": "caturl",
+        "label": "Cat URL",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus"
+        },
+        "query": "label_values(alert_catalog_info{alertname=~\"$alert\"}, dora)",
+        "definition": "label_values(alert_catalog_info{alertname=~\"$alert\"}, dora)",
+        "refresh": 1,
+        "includeAll": false,
+        "multi": false,
+        "regex": "",
+        "current": {},
+        "hide": 2
+      }
+    ]
+  }
+}

@@ -155,7 +155,7 @@
           "refId": "A"
         }
       ],
-      "title": "Temperature - $temp_f_short°F",
+      "title": "Temperature - $temp_f_short\u00b0F",
       "type": "timeseries"
     },
     {
@@ -749,75 +749,6 @@
         "type": "prometheus",
         "uid": "P4169E866C3094E38"
       },
-      "fieldConfig": {
-        "defaults": {},
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 9,
-        "w": 9,
-        "x": 6,
-        "y": 9
-      },
-      "id": 17,
-      "options": {
-        "cardinalLabels": "intermediate",
-        "colorPalette": "default",
-        "doesLegendOverlay": false,
-        "legendAnchor": "bottom",
-        "legendPosition": "right",
-        "petalsPer90Deg": 4,
-        "showLegend": true,
-        "speedBucketsCount": 8,
-        "speedBucketsSize": 2,
-        "speedBucketsSizeAuto": true,
-        "tooltipDecimalPlaces": 1,
-        "windSpeedUnit": "kmh",
-        "windroseLabels": "compass"
-      },
-      "pluginVersion": "1.2.0",
-      "targets": [
-        {
-          "editorMode": "code",
-          "exemplar": false,
-          "expr": "sum by (__name__) ((label_set(wind_kmh{},\"__name__\",\"wind_speed\"))) ",
-          "format": "time_series",
-          "instant": false,
-          "interval": "",
-          "legendFormat": "{{__name__}}",
-          "range": true,
-          "refId": "A"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "P4169E866C3094E38"
-          },
-          "editorMode": "code",
-          "exemplar": false,
-          "expr": "\nsum by (__name__) ((label_set(wind_dir_deg{},\"__name__\",\"wind_direction\")))",
-          "format": "time_series",
-          "instant": false,
-          "interval": "",
-          "legendFormat": "{{__name__}}",
-          "range": true,
-          "refId": "B"
-        }
-      ],
-      "title": "",
-      "transformations": [
-        {
-          "id": "merge",
-          "options": {}
-        }
-      ],
-      "type": "operato-windrose-panel"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "P4169E866C3094E38"
-      },
       "description": "Cone = downwind transport from Halema'uma'u (EWMA-smoothed anemometer + Gaussian plume). Follows the dashboard TIME PICKER: $cone_at = floor(time()) re-evaluated on time-range change, so zooming to yesterday 2 pm shows the cone as the anemometer saw it then (calm = red pooling circle). Rollback: src back to https://raw.githubusercontent.com/rob-hamnett/neuromancer-live/live/wind-cone.geojson.",
       "fieldConfig": {
         "defaults": {
@@ -1145,7 +1076,7 @@
           "refId": "A"
         }
       ],
-      "title": "Vog Transport — Kilauea → Volcano Village (live wind)",
+      "title": "Vog Transport \u2014 Kilauea \u2192 Volcano Village (live wind)",
       "type": "geomap"
     },
     {
@@ -1735,7 +1666,7 @@
         "type": "prometheus",
         "uid": "P4169E866C3094E38"
       },
-      "description": "SPS30 mass concentrations. Dashed lines = EPA 2024 PM2.5 category breakpoints (µg/m³): 9.1 Moderate · 35.5 sensitive groups · 55.5 unhealthy-for-everyone · 125.5 very unhealthy · 225.5 hazardous. Official categories apply to 24-h means; PM1.0/PM4 are informational sizes.",
+      "description": "SPS30 mass concentrations. Dashed lines = EPA 2024 PM2.5 category breakpoints (\u00b5g/m\u00b3): 9.1 Moderate \u00b7 35.5 sensitive groups \u00b7 55.5 unhealthy-for-everyone \u00b7 125.5 very unhealthy \u00b7 225.5 hazardous. Official categories apply to 24-h means; PM1.0/PM4 are informational sizes.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1858,7 +1789,7 @@
         "type": "prometheus",
         "uid": "P4169E866C3094E38"
       },
-      "description": "Live AQI from PM2.5 (EPA 2024 breakpoints, instantaneous — official AQI uses a 24-h mean, so treat this as a dial, not an advisory).",
+      "description": "Live AQI from PM2.5 (EPA 2024 breakpoints, instantaneous \u2014 official AQI uses a 24-h mean, so treat this as a dial, not an advisory).",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1958,7 +1889,7 @@
           "showLineNumbers": false,
           "showMiniMap": false
         },
-        "content": "| µg/m³ | AQI | What to do |\n|---|---|---|\n| 0–9 | 0–50 Good | island air |\n| 9.1–35.4 | 51–100 Moderate | fine; sensitive types ease off |\n| 35.5–55.4 | 101–150 USG | asthma/heart/kids/elders less time out |\n| 55.5–125.4 | 151–200 Unhealthy | everybody inside, windows shut |\n| 125.5–225.4 | 201–300 Very unhealthy | serious smoke event |\n| 225.5+ | 301+ Hazardous | sealed up, N95 to move around |\n\n*Instant AQI, not the official 24-h average. Alerts trip on 10-min means at 35.4 / 55.4 / 225.4.*",
+        "content": "| \u00b5g/m\u00b3 | AQI | What to do |\n|---|---|---|\n| 0\u20139 | 0\u201350 Good | island air |\n| 9.1\u201335.4 | 51\u2013100 Moderate | fine; sensitive types ease off |\n| 35.5\u201355.4 | 101\u2013150 USG | asthma/heart/kids/elders less time out |\n| 55.5\u2013125.4 | 151\u2013200 Unhealthy | everybody inside, windows shut |\n| 125.5\u2013225.4 | 201\u2013300 Very unhealthy | serious smoke event |\n| 225.5+ | 301+ Hazardous | sealed up, N95 to move around |\n\n*Instant AQI, not the official 24-h average. Alerts trip on 10-min means at 35.4 / 55.4 / 225.4.*",
         "mode": "markdown",
         "scroll": true,
         "summary": false
@@ -1972,7 +1903,7 @@
         "type": "prometheus",
         "uid": "P4169E866C3094E38"
       },
-      "description": "Pixel chemtainer frame chosen by $tank_value — a query variable holding round(level) AT THE END OF THE SELECTED TIME RANGE (refreshes with the range). 101 static frames (0-100%) on GitHub: any device, no home CA, time travel included. Ranges with no station data within 6h of their end show 'offline'.",
+      "description": "Pixel chemtainer frame chosen by $tank_value \u2014 a query variable holding round(level) AT THE END OF THE SELECTED TIME RANGE (refreshes with the range). 101 static frames (0-100%) on GitHub: any device, no home CA, time travel included. Ranges with no station data within 6h of their end show 'offline'.",
       "fieldConfig": {
         "defaults": {},
         "overrides": []
@@ -2556,6 +2487,253 @@
       ],
       "title": "Rain In vs Tank Up (capture check)",
       "type": "timeseries"
+    },
+    {
+      "id": 900,
+      "type": "row",
+      "title": "Dora \u2014 Weather Watch",
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 64
+      },
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "id": 901,
+      "type": "table",
+      "title": "Weather firing \u2014 pick one",
+      "gridPos": {
+        "h": 11,
+        "w": 10,
+        "x": 0,
+        "y": 65
+      },
+      "datasource": {
+        "type": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "expr": "ALERTS{alertstate=\"firing\",alertname=~\"(?i).*(airquality|aqi|pm25|pm|smoke|vog|wind|gust|blowout|breeze|tropical|rain|tank|catchment|pump|flood|leak|depth|anemometer|allclear).*\"}"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "labelsToFields",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "__name__": true,
+              "alertstate": true,
+              "alertgroup": true,
+              "job": true,
+              "location": true,
+              "mfg": true,
+              "sensor": true,
+              "size": true,
+              "addr": true,
+              "Value": true,
+              "Value #A": true,
+              "category": true
+            },
+            "renameByName": {
+              "alertname": "Alert",
+              "severity": "Severity",
+              "instance": "Instance"
+            },
+            "indexByName": {
+              "Alert": 0,
+              "Severity": 1,
+              "Instance": 2
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "center",
+            "cellOptions": {
+              "type": "auto"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Alert"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 260
+              },
+              {
+                "id": "custom.align",
+                "value": "left"
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Focus this alert",
+                    "url": "/d/ads7qvx?var-alert=${__data.fields.Alert}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Severity"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "critical": {
+                        "color": "red",
+                        "index": 0,
+                        "text": "CRIT"
+                      },
+                      "warning": {
+                        "color": "orange",
+                        "index": 1,
+                        "text": "WARN"
+                      },
+                      "info": {
+                        "color": "blue",
+                        "index": 2,
+                        "text": "INFO"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [],
+          "fields": "",
+          "countRows": false
+        }
+      }
+    },
+    {
+      "id": 902,
+      "type": "alertlist",
+      "title": "Alerts \u2014 $alert",
+      "gridPos": {
+        "h": 11,
+        "w": 7,
+        "x": 10,
+        "y": 65
+      },
+      "datasource": {
+        "type": "prometheus"
+      },
+      "options": {
+        "alertInstanceLabelFilter": "{alertname=~\"$alert\"}",
+        "alertName": "",
+        "dashboardAlert": false,
+        "maxItems": 20,
+        "minGroupHeight": 25,
+        "sortOrder": "ascending"
+      }
+    },
+    {
+      "id": 903,
+      "type": "text",
+      "title": "Dora, reporting",
+      "gridPos": {
+        "h": 11,
+        "w": 7,
+        "x": 17,
+        "y": 65
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "<div style=\"text-align:center\"><img src=\"${caturl}\" height=\"300\" style=\"border-radius:18px;box-shadow:0 4px 28px rgba(0,0,0,.5)\"><br><span style=\"color:#9aa;font-size:13px\">station: <b>$alert</b></span></div>"
+      }
+    },
+    {
+      "id": 910,
+      "type": "spectraphilic-windrose-panel",
+      "title": "Wind Rose",
+      "gridPos": {
+        "h": 9,
+        "w": 9,
+        "x": 6,
+        "y": 9
+      },
+      "datasource": {
+        "type": "prometheus"
+      },
+      "targets": [
+        {
+          "editorMode": "code",
+          "expr": "wind_kmh{}",
+          "format": "time_series",
+          "instant": false,
+          "legendFormat": "speed",
+          "range": true,
+          "refId": "A"
+        },
+        {
+          "editorMode": "code",
+          "expr": "wind_dir_deg{}",
+          "format": "time_series",
+          "instant": false,
+          "legendFormat": "direction",
+          "range": true,
+          "refId": "B"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "slices": 16,
+        "rings": 5,
+        "x_grid": "compass",
+        "opacity": 0.8,
+        "scale": "percent",
+        "start": 0,
+        "step": "",
+        "unit": "km/h",
+        "windroseAlignment": "center",
+        "legendFontSize": 12,
+        "speedFontSize": 12,
+        "directionFontSize": 12
+      }
     }
   ],
   "preload": true,
@@ -2712,6 +2890,43 @@
         "regex": "/.*\\}\\s+(\\d+)/",
         "regexApplyTo": "value",
         "type": "query"
+      },
+      {
+        "name": "alert",
+        "label": "Alert",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus"
+        },
+        "query": {
+          "query": "label_values(ALERTS{alertstate=\"firing\",alertname=~\"(?i).*(airquality|aqi|pm25|pm|smoke|vog|wind|gust|blowout|breeze|tropical|rain|tank|catchment|pump|flood|leak|depth|anemometer|allclear).*\"}, alertname)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 1,
+        "includeAll": false,
+        "multi": false,
+        "sort": 1,
+        "current": {
+          "text": "AllClear",
+          "value": "AllClear"
+        },
+        "hide": 0
+      },
+      {
+        "name": "caturl",
+        "label": "Cat URL",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus"
+        },
+        "query": "label_values(alert_catalog_info{alertname=~\"$alert\"}, dora)",
+        "definition": "label_values(alert_catalog_info{alertname=~\"$alert\"}, dora)",
+        "refresh": 1,
+        "includeAll": false,
+        "multi": false,
+        "regex": "",
+        "current": {},
+        "hide": 2
       }
     ]
   },
