@@ -12,6 +12,26 @@
         "iconColor": "rgba(0, 211, 255, 1)",
         "name": "Annotations & Alerts",
         "type": "dashboard"
+      },
+      {
+        "name": "Kīlauea eruption (HVO WARNING/RED)",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "P4169E866C3094E38"
+        },
+        "enable": true,
+        "hide": false,
+        "iconColor": "red",
+        "target": {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "P4169E866C3094E38"
+          },
+          "expr": "present_over_time((kilauea_erupting == 1) [$__interval:])",
+          "instant": false,
+          "refId": "Annotation query"
+        },
+        "title": "Kīlauea eruption (HVO WARNING/RED)"
       }
     ]
   },
