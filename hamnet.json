@@ -31,7 +31,15 @@
           "instant": false,
           "refId": "Annotation query"
         },
-        "title": "Kīlauea eruption (HVO WARNING/RED)"
+        "title": "Kīlauea eruption (HVO WARNING/RED)",
+        "filter": {
+          "exclude": false,
+          "ids": [
+            4,
+            8,
+            13
+          ]
+        }
       }
     ]
   },
@@ -175,7 +183,7 @@
           "refId": "A"
         }
       ],
-      "title": "Temperature - $temp_f_short\u00b0F",
+      "title": "Temperature - $temp_f_short°F",
       "type": "timeseries"
     },
     {
@@ -1096,7 +1104,7 @@
           "refId": "A"
         }
       ],
-      "title": "Vog Transport \u2014 Kilauea \u2192 Volcano Village (live wind)",
+      "title": "Vog Transport — Kilauea → Volcano Village (live wind)",
       "type": "geomap"
     },
     {
@@ -1686,7 +1694,7 @@
         "type": "prometheus",
         "uid": "P4169E866C3094E38"
       },
-      "description": "SPS30 mass concentrations. Dashed lines = EPA 2024 PM2.5 category breakpoints (\u00b5g/m\u00b3): 9.1 Moderate \u00b7 35.5 sensitive groups \u00b7 55.5 unhealthy-for-everyone \u00b7 125.5 very unhealthy \u00b7 225.5 hazardous. Official categories apply to 24-h means; PM1.0/PM4 are informational sizes.",
+      "description": "SPS30 mass concentrations. Dashed lines = EPA 2024 PM2.5 category breakpoints (µg/m³): 9.1 Moderate · 35.5 sensitive groups · 55.5 unhealthy-for-everyone · 125.5 very unhealthy · 225.5 hazardous. Official categories apply to 24-h means; PM1.0/PM4 are informational sizes.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1809,7 +1817,7 @@
         "type": "prometheus",
         "uid": "P4169E866C3094E38"
       },
-      "description": "Live AQI from PM2.5 (EPA 2024 breakpoints, instantaneous \u2014 official AQI uses a 24-h mean, so treat this as a dial, not an advisory).",
+      "description": "Live AQI from PM2.5 (EPA 2024 breakpoints, instantaneous — official AQI uses a 24-h mean, so treat this as a dial, not an advisory).",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1909,7 +1917,7 @@
           "showLineNumbers": false,
           "showMiniMap": false
         },
-        "content": "| \u00b5g/m\u00b3 | AQI | What to do |\n|---|---|---|\n| 0\u20139 | 0\u201350 Good | island air |\n| 9.1\u201335.4 | 51\u2013100 Moderate | fine; sensitive types ease off |\n| 35.5\u201355.4 | 101\u2013150 USG | asthma/heart/kids/elders less time out |\n| 55.5\u2013125.4 | 151\u2013200 Unhealthy | everybody inside, windows shut |\n| 125.5\u2013225.4 | 201\u2013300 Very unhealthy | serious smoke event |\n| 225.5+ | 301+ Hazardous | sealed up, N95 to move around |\n\n*Instant AQI, not the official 24-h average. Alerts trip on 10-min means at 35.4 / 55.4 / 225.4.*",
+        "content": "| µg/m³ | AQI | What to do |\n|---|---|---|\n| 0–9 | 0–50 Good | island air |\n| 9.1–35.4 | 51–100 Moderate | fine; sensitive types ease off |\n| 35.5–55.4 | 101–150 USG | asthma/heart/kids/elders less time out |\n| 55.5–125.4 | 151–200 Unhealthy | everybody inside, windows shut |\n| 125.5–225.4 | 201–300 Very unhealthy | serious smoke event |\n| 225.5+ | 301+ Hazardous | sealed up, N95 to move around |\n\n*Instant AQI, not the official 24-h average. Alerts trip on 10-min means at 35.4 / 55.4 / 225.4.*",
         "mode": "markdown",
         "scroll": true,
         "summary": false
@@ -1923,7 +1931,7 @@
         "type": "prometheus",
         "uid": "P4169E866C3094E38"
       },
-      "description": "Pixel chemtainer frame chosen by $tank_value \u2014 a query variable holding round(level) AT THE END OF THE SELECTED TIME RANGE (refreshes with the range). 101 static frames (0-100%) on GitHub: any device, no home CA, time travel included. Ranges with no station data within 6h of their end show 'offline'.",
+      "description": "Pixel chemtainer frame chosen by $tank_value — a query variable holding round(level) AT THE END OF THE SELECTED TIME RANGE (refreshes with the range). 101 static frames (0-100%) on GitHub: any device, no home CA, time travel included. Ranges with no station data within 6h of their end show 'offline'.",
       "fieldConfig": {
         "defaults": {},
         "overrides": []
@@ -2511,7 +2519,7 @@
     {
       "id": 900,
       "type": "row",
-      "title": "Dora \u2014 Weather Watch",
+      "title": "Dora — Weather Watch",
       "gridPos": {
         "h": 1,
         "w": 24,
@@ -2524,7 +2532,7 @@
     {
       "id": 901,
       "type": "table",
-      "title": "Weather firing \u2014 pick one",
+      "title": "Weather firing — pick one",
       "gridPos": {
         "h": 11,
         "w": 10,
@@ -2669,7 +2677,7 @@
     {
       "id": 902,
       "type": "alertlist",
-      "title": "Alerts \u2014 $alert",
+      "title": "Alerts — $alert",
       "gridPos": {
         "h": 11,
         "w": 7,
@@ -2753,6 +2761,21 @@
         "legendFontSize": 12,
         "speedFontSize": 12,
         "directionFontSize": 12
+      }
+    },
+    {
+      "type": "text",
+      "id": 911,
+      "title": "",
+      "gridPos": {
+        "h": 2,
+        "w": 6,
+        "x": 0,
+        "y": 76
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "<style>\n/* pulsing red frame on the Vog Transport map while kilauea_erupting = 1 */\n#panel-21::after, [data-panel-id=\"21\"]::after {\n  content: \"\"; position: absolute; inset: 0; z-index: 5; pointer-events: none;\n  border-radius: 8px; box-shadow: inset 0 0 26px 8px rgba(255,64,64,.9);\n  opacity: 0; animation: $eruptfx 1.1s ease-in-out infinite alternate; }\n@keyframes eruptpulse { from { opacity: .18; } to { opacity: 1; } }\n/* fixed banner, same switch */\n.erup-banner { position: fixed; top: 56px; left: 50%; transform: translateX(-50%);\n  z-index: 999; background: rgba(200,20,30,.93); color: #fff; font-weight: 700;\n  padding: 8px 20px; border-radius: 8px; letter-spacing: .05em;\n  opacity: 0; animation: $eruptfx 1.1s ease-in-out infinite alternate; }\n</style>\n<div class=\"erup-banner\">🌋 KĪLAUEA ERUPTING — VOG ADVISORY</div>"
       }
     }
   ],
@@ -2947,6 +2970,31 @@
         "regex": "",
         "current": {},
         "hide": 2
+      },
+      {
+        "name": "eruptfx",
+        "label": "",
+        "description": "css animation-name while erupting (do not edit)",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "P4169E866C3094E38"
+        },
+        "query": {
+          "query": "label_values(kilauea:flash:css, css)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 1,
+        "regex": "",
+        "includeAll": false,
+        "multi": false,
+        "current": {
+          "text": "",
+          "value": ""
+        },
+        "options": [],
+        "hide": 2,
+        "sort": 0
       }
     ]
   },
