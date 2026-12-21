@@ -27,7 +27,7 @@
             "type": "prometheus",
             "uid": "P4169E866C3094E38"
           },
-          "expr": "present_over_time((kilauea_erupting == 1) [$__interval:])",
+          "expr": "present_over_time(\n  (kilauea_erupting == 1)\n  * on(instance) group_left(alertname, alert_level, aviation_code, synopsis)\n  label_replace(kilauea_status_info, \"alertname\", \"KilaueaEruption\", \"alert_level\", \".*\")\n  [$__interval:])",
           "instant": false,
           "refId": "Annotation query"
         },
