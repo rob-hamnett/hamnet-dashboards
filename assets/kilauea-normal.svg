@@ -20,8 +20,8 @@
     <animate attributeName="opacity" values=".55;1;.55" dur="3.2s" repeatCount="indefinite"/>
   </ellipse>
   <!-- shield volcano profile -->
-  <path d="M110 104 Q 185 76 222 66 L 258 66 Q 295 76 370 104 L 370 120 L 110 120 Z" fill="#1b2f3f"/>
-  <path d="M222 66 L 258 66" stroke="#2e4a61" stroke-width="2.5" fill="none"/>
+  <path d="M0 115 Q 130 98 205 68 L 262 68 Q 335 96 440 113 L 440 120 L 0 120 Z" fill="#1b2f3f"/>
+  <path d="M205 68 L 262 68" stroke="#2e4a61" stroke-width="2.5" fill="none"/>
   <!-- gentle steam drifting E -->
   <path d="M250 58 q 24 -9 48 -3 q 24 5 44 -2" stroke="url(#plume)" stroke-width="6"
         fill="none" stroke-linecap="round" opacity=".7">

@@ -16,16 +16,16 @@
   </defs>
   <rect width="440" height="120" rx="10" fill="url(#skyer)" stroke="#6b1f14"/>
   <!-- glow dome over the crater, breathing -->
-  <ellipse cx="240" cy="68" rx="60" ry="34" fill="url(#glow)">
+  <ellipse cx="253" cy="68" rx="62" ry="34" fill="url(#glow)">
     <animate attributeName="opacity" values=".55;1;.55" dur="1.6s" repeatCount="indefinite"/>
   </ellipse>
   <!-- shield profile, rim lit -->
-  <path d="M130 104 Q 205 76 242 66 L 278 66 Q 315 76 390 104 L 390 120 L 130 120 Z" fill="#241019"/>
-  <path d="M242 66 L 278 66" stroke="#ff6a00" stroke-width="3" fill="none">
+  <path d="M0 115 Q 135 98 225 68 L 282 68 Q 350 96 440 113 L 440 120 L 0 120 Z" fill="#241019"/>
+  <path d="M225 68 L 282 68" stroke="#ff6a00" stroke-width="3" fill="none">
     <animate attributeName="stroke" values="#ff6a00;#ffd23c;#ff6a00" dur="1.6s" repeatCount="indefinite"/>
   </path>
   <!-- fountain -->
-  <path d="M254 64 Q 258 32 262 64 M260 64 Q 266 20 272 64 M248 64 Q 251 42 255 64"
+  <path d="M252 66 Q 256 32 260 66 M258 66 Q 264 18 270 66 M246 66 Q 249 42 253 66"
         stroke="url(#lava)" stroke-width="3.5" fill="none" stroke-linecap="round">
     <animate attributeName="opacity" values="1;.45;1" dur="1.1s" repeatCount="indefinite"/>
   </path>
