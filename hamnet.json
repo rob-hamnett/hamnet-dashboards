@@ -2766,17 +2766,17 @@
     {
       "type": "text",
       "id": 911,
-      "title": "",
       "gridPos": {
-        "h": 2,
-        "w": 6,
-        "x": 0,
-        "y": 76
+        "h": 1,
+        "w": 9,
+        "x": 15,
+        "y": 9
       },
       "options": {
-        "mode": "markdown",
-        "content": "<style>\n/* pulsing red frame on the Vog Transport map while kilauea_erupting = 1 */\n#panel-21::after, [data-panel-id=\"21\"]::after {\n  content: \"\"; position: absolute; inset: 0; z-index: 5; pointer-events: none;\n  border-radius: 8px; box-shadow: inset 0 0 26px 8px rgba(255,64,64,.9);\n  opacity: 0; animation: $eruptfx 1.1s ease-in-out infinite alternate; }\n@keyframes eruptpulse { from { opacity: .18; } to { opacity: 1; } }\n/* fixed banner, same switch */\n.erup-banner { position: fixed; top: 56px; left: 50%; transform: translateX(-50%);\n  z-index: 999; background: rgba(200,20,30,.93); color: #fff; font-weight: 700;\n  padding: 8px 20px; border-radius: 8px; letter-spacing: .05em;\n  opacity: 0; animation: $eruptfx 1.1s ease-in-out infinite alternate; }\n</style>\n<div class=\"erup-banner\">🌋 KĪLAUEA ERUPTING — VOG ADVISORY</div>"
-      }
+        "mode": "html",
+        "content": "<style>\n.erup-banner {\n  position: absolute; inset: 0; z-index: 9; pointer-events: none;\n  display: flex; align-items: center; justify-content: center; gap: 10px;\n  background: rgba(200,20,30,.93); color: #fff;\n  font-size: 15px; font-weight: 700; letter-spacing: .05em;\n  border-radius: 8px 8px 0 0;\n  opacity: 0; animation: $eruptfx 1.1s ease-in-out infinite alternate; }\n@keyframes eruptpulse { from { opacity: .25; } to { opacity: 1; } }\n</style>\n<div class=\"erup-banner\">🌋 KĪLAUEA ERUPTING — VOG ADVISORY</div>"
+      },
+      "transparent": true
     }
   ],
   "preload": true,
