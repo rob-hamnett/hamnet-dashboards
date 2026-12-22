@@ -2764,7 +2764,8 @@
       }
     },
     {
-      "type": "text",
+      "type": "volkovlabs-image-panel",
+      "title": "",
       "id": 911,
       "gridPos": {
         "h": 2,
@@ -2772,11 +2773,63 @@
         "x": 0,
         "y": 9
       },
-      "options": {
-        "mode": "html",
-        "content": "<style>\n.erup-banner {\n  position: absolute; inset: 0; z-index: 9; pointer-events: none;\n  display: flex; align-items: center; justify-content: center; gap: 10px;\n  background: rgba(200,20,30,.93); color: #fff;\n  font-size: 15px; font-weight: 700; letter-spacing: .05em;\n  border-radius: 8px 8px 0 0;\n  opacity: 0; animation: $eruptfx 1.1s ease-in-out infinite alternate; }\n@keyframes eruptpulse { from { opacity: .25; } to { opacity: 1; } }\n</style>\n<div class=\"erup-banner\">🌋 KĪLAUEA ERUPTING — VOG ADVISORY</div>"
+      "datasource": {
+        "type": "prometheus",
+        "uid": "P4169E866C3094E38"
       },
-      "transparent": true
+      "transparent": true,
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "P4169E866C3094E38"
+          },
+          "editorMode": "code",
+          "expr": "label_replace(max(kilauea:status_svg > 0) by (svg), \"src\", \"https://raw.githubusercontent.com/rob-hamnett/neuromancer-live/live/volcano/kilauea-$1.svg\", \"svg\", \"(.+)\")",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "__auto",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "autoPlay": true,
+        "autoPlayInfinity": false,
+        "buttons": [],
+        "controls": false,
+        "description": "",
+        "height": 0,
+        "heightMode": "auto",
+        "heightName": "",
+        "infinityPlay": false,
+        "mediaSources": [
+          {
+            "field": "src",
+            "id": "volcanosrc",
+            "refId": "A",
+            "type": "image"
+          }
+        ],
+        "noResultsMessage": "volcano status feed offline",
+        "valueNameField": "",
+        "width": 0,
+        "widthMode": "auto",
+        "widthName": "",
+        "presentation": "default",
+        "slideTime": 100,
+        "advancedFormatting": "",
+        "linkTarget": "_blank",
+        "enableWebRoot": false,
+        "staticFilePath": "",
+        "maxWidth": 0,
+        "maxHeight": 0,
+        "maxWidthImage": 0,
+        "maxHeightImage": 0,
+        "unit": "none",
+        "confirmDeletion": false,
+        "showLegend": false
+      }
     }
   ],
   "preload": true,
