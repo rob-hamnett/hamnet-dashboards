@@ -149,7 +149,7 @@
         "h": 9,
         "w": 8,
         "x": 0,
-        "y": 0
+        "y": 3
       },
       "id": 1,
       "options": {
@@ -254,7 +254,7 @@
         "h": 9,
         "w": 8,
         "x": 8,
-        "y": 0
+        "y": 3
       },
       "id": 3,
       "options": {
@@ -360,7 +360,7 @@
         "h": 9,
         "w": 8,
         "x": 16,
-        "y": 0
+        "y": 3
       },
       "id": 6,
       "options": {
@@ -655,7 +655,7 @@
         "h": 4,
         "w": 3,
         "x": 0,
-        "y": 13
+        "y": 16
       },
       "id": 10,
       "options": {
@@ -732,7 +732,7 @@
         "h": 4,
         "w": 3,
         "x": 3,
-        "y": 13
+        "y": 16
       },
       "id": 5,
       "options": {
@@ -808,7 +808,7 @@
         "h": 13,
         "w": 9,
         "x": 15,
-        "y": 9
+        "y": 12
       },
       "id": 21,
       "options": {
@@ -1177,7 +1177,7 @@
         "h": 5,
         "w": 6,
         "x": 0,
-        "y": 17
+        "y": 20
       },
       "id": 15,
       "options": {
@@ -1322,7 +1322,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 22
+        "y": 25
       },
       "id": 4,
       "interval": "15s",
@@ -1446,7 +1446,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 22
+        "y": 25
       },
       "id": 13,
       "options": {
@@ -1771,7 +1771,7 @@
         "h": 9,
         "w": 24,
         "x": 0,
-        "y": 30
+        "y": 33
       },
       "id": 8,
       "options": {
@@ -1863,7 +1863,7 @@
         "h": 9,
         "w": 8,
         "x": 0,
-        "y": 39
+        "y": 42
       },
       "id": 18,
       "options": {
@@ -1908,7 +1908,7 @@
         "h": 9,
         "w": 16,
         "x": 8,
-        "y": 39
+        "y": 42
       },
       "id": 19,
       "options": {
@@ -1940,7 +1940,7 @@
         "h": 10,
         "w": 6,
         "x": 0,
-        "y": 48
+        "y": 51
       },
       "id": 22,
       "options": {
@@ -2075,7 +2075,7 @@
         "h": 10,
         "w": 9,
         "x": 6,
-        "y": 48
+        "y": 51
       },
       "id": 7,
       "options": {
@@ -2273,7 +2273,7 @@
         "h": 10,
         "w": 9,
         "x": 15,
-        "y": 48
+        "y": 51
       },
       "id": 2,
       "interval": "30s",
@@ -2469,7 +2469,7 @@
         "h": 10,
         "w": 24,
         "x": 0,
-        "y": 58
+        "y": 61
       },
       "id": 20,
       "options": {
@@ -2524,7 +2524,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 68
+        "y": 71
       },
       "collapsed": false,
       "panels": []
@@ -2537,7 +2537,7 @@
         "h": 11,
         "w": 10,
         "x": 0,
-        "y": 69
+        "y": 72
       },
       "datasource": {
         "type": "prometheus"
@@ -2682,7 +2682,7 @@
         "h": 11,
         "w": 7,
         "x": 10,
-        "y": 69
+        "y": 72
       },
       "datasource": {
         "type": "prometheus"
@@ -2704,7 +2704,7 @@
         "h": 11,
         "w": 7,
         "x": 17,
-        "y": 69
+        "y": 72
       },
       "options": {
         "mode": "markdown",
@@ -2719,7 +2719,7 @@
         "h": 13,
         "w": 9,
         "x": 6,
-        "y": 9
+        "y": 12
       },
       "datasource": {
         "type": "prometheus"
@@ -2771,7 +2771,7 @@
         "h": 4,
         "w": 6,
         "x": 0,
-        "y": 9
+        "y": 12
       },
       "datasource": {
         "type": "prometheus",
@@ -2812,6 +2812,210 @@
           }
         ],
         "noResultsMessage": "volcano status feed offline",
+        "valueNameField": "",
+        "width": 0,
+        "widthMode": "auto",
+        "widthName": "",
+        "presentation": "default",
+        "slideTime": 100,
+        "advancedFormatting": "",
+        "linkTarget": "_blank",
+        "enableWebRoot": false,
+        "staticFilePath": "",
+        "maxWidth": 0,
+        "maxHeight": 0,
+        "maxWidthImage": 0,
+        "maxHeightImage": 0,
+        "unit": "none",
+        "confirmDeletion": false,
+        "showLegend": false
+      }
+    },
+    {
+      "type": "volkovlabs-image-panel",
+      "title": "",
+      "id": 920,
+      "gridPos": {
+        "h": 3,
+        "w": 8,
+        "x": 0,
+        "y": 0
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "P4169E866C3094E38"
+      },
+      "transparent": true,
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "P4169E866C3094E38"
+          },
+          "editorMode": "code",
+          "expr": "label_replace(vector(1), \"src\", \"https://raw.githubusercontent.com/rob-hamnett/neuromancer-live/live/weather/temp/temp-$temp_frame.svg\", \"job\", \"^$||.+\")",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "__auto",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "autoPlay": true,
+        "autoPlayInfinity": false,
+        "buttons": [],
+        "controls": false,
+        "description": "",
+        "height": 0,
+        "heightMode": "auto",
+        "heightName": "",
+        "infinityPlay": false,
+        "mediaSources": [
+          {
+            "field": "src",
+            "id": "src920",
+            "refId": "A",
+            "type": "image"
+          }
+        ],
+        "noResultsMessage": "temperature feed offline",
+        "valueNameField": "",
+        "width": 0,
+        "widthMode": "auto",
+        "widthName": "",
+        "presentation": "default",
+        "slideTime": 100,
+        "advancedFormatting": "",
+        "linkTarget": "_blank",
+        "enableWebRoot": false,
+        "staticFilePath": "",
+        "maxWidth": 0,
+        "maxHeight": 0,
+        "maxWidthImage": 0,
+        "maxHeightImage": 0,
+        "unit": "none",
+        "confirmDeletion": false,
+        "showLegend": false
+      }
+    },
+    {
+      "type": "volkovlabs-image-panel",
+      "title": "",
+      "id": 921,
+      "gridPos": {
+        "h": 3,
+        "w": 8,
+        "x": 8,
+        "y": 0
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "P4169E866C3094E38"
+      },
+      "transparent": true,
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "P4169E866C3094E38"
+          },
+          "editorMode": "code",
+          "expr": "label_replace(vector(1), \"src\", \"https://raw.githubusercontent.com/rob-hamnett/neuromancer-live/live/weather/hum/hum-$hum_frame.svg\", \"job\", \"^$||.+\")",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "__auto",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "autoPlay": true,
+        "autoPlayInfinity": false,
+        "buttons": [],
+        "controls": false,
+        "description": "",
+        "height": 0,
+        "heightMode": "auto",
+        "heightName": "",
+        "infinityPlay": false,
+        "mediaSources": [
+          {
+            "field": "src",
+            "id": "src921",
+            "refId": "A",
+            "type": "image"
+          }
+        ],
+        "noResultsMessage": "humidity feed offline",
+        "valueNameField": "",
+        "width": 0,
+        "widthMode": "auto",
+        "widthName": "",
+        "presentation": "default",
+        "slideTime": 100,
+        "advancedFormatting": "",
+        "linkTarget": "_blank",
+        "enableWebRoot": false,
+        "staticFilePath": "",
+        "maxWidth": 0,
+        "maxHeight": 0,
+        "maxWidthImage": 0,
+        "maxHeightImage": 0,
+        "unit": "none",
+        "confirmDeletion": false,
+        "showLegend": false
+      }
+    },
+    {
+      "type": "volkovlabs-image-panel",
+      "title": "",
+      "id": 922,
+      "gridPos": {
+        "h": 3,
+        "w": 8,
+        "x": 16,
+        "y": 0
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "P4169E866C3094E38"
+      },
+      "transparent": true,
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "P4169E866C3094E38"
+          },
+          "editorMode": "code",
+          "expr": "label_replace(vector(1), \"src\", \"https://raw.githubusercontent.com/rob-hamnett/neuromancer-live/live/weather/press/press-$press_frame.svg\", \"job\", \"^$||.+\")",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "__auto",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "autoPlay": true,
+        "autoPlayInfinity": false,
+        "buttons": [],
+        "controls": false,
+        "description": "",
+        "height": 0,
+        "heightMode": "auto",
+        "heightName": "",
+        "infinityPlay": false,
+        "mediaSources": [
+          {
+            "field": "src",
+            "id": "src922",
+            "refId": "A",
+            "type": "image"
+          }
+        ],
+        "noResultsMessage": "pressure feed offline",
         "valueNameField": "",
         "width": 0,
         "widthMode": "auto",
@@ -3048,6 +3252,63 @@
         "options": [],
         "hide": 2,
         "sort": 0
+      },
+      {
+        "name": "temp_frame",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "P4169E866C3094E38"
+        },
+        "query": {
+          "qryType": 3,
+          "query": "query_result(clamp_min(clamp_max(round(avg(temp_c{location=\"ambient\"})),0),45))",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 2,
+        "current": {
+          "text": "",
+          "value": ""
+        },
+        "hide": 2
+      },
+      {
+        "name": "hum_frame",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "P4169E866C3094E38"
+        },
+        "query": {
+          "qryType": 3,
+          "query": "query_result(clamp_min(clamp_max(round(avg(humidity_percent{location=\"ambient\"})),0),100))",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 2,
+        "current": {
+          "text": "",
+          "value": ""
+        },
+        "hide": 2
+      },
+      {
+        "name": "press_frame",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "P4169E866C3094E38"
+        },
+        "query": {
+          "qryType": 3,
+          "query": "query_result(clamp_min(clamp_max(round(avg(pressure_hpa)),990),1040))",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 2,
+        "current": {
+          "text": "",
+          "value": ""
+        },
+        "hide": 2
       }
     ]
   },
