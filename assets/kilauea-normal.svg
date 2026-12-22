@@ -1,28 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 130" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace">
-  <!-- Kīlauea status: NORMAL — calm summit, trade wind easing the plume east -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 120" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace">
+  <!-- Kīlauea status: NORMAL — wide badge, twin of kilauea-erupting.svg -->
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0e1a26"/><stop offset="1" stop-color="#14232f"/>
+      <stop offset="0" stop-color="#0e1a26"/><stop offset=".7" stop-color="#132a3a"/>
+      <stop offset="1" stop-color="#0a141d"/>
     </linearGradient>
     <linearGradient id="plume" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#9fb8c9" stop-opacity=".55"/>
       <stop offset="1" stop-color="#9fb8c9" stop-opacity="0"/>
     </linearGradient>
+    <radialGradient id="glowg" cx=".5" cy="1" r="1">
+      <stop offset="0" stop-color="#2fd47f" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#2fd47f" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <rect width="220" height="130" rx="10" fill="url(#sky)" stroke="#1f3547"/>
-  <!-- stars -->
-  <g fill="#5c7c94"><circle cx="28" cy="18" r="1"/><circle cx="64" cy="10" r="1.2"/><circle cx="188" cy="14" r="1"/><circle cx="150" cy="24" r=".8"/></g>
+  <rect width="440" height="120" rx="10" fill="url(#sky)" stroke="#1f3547"/>
+  <!-- soft green glow on the horizon, breathing -->
+  <ellipse cx="220" cy="72" rx="60" ry="30" fill="url(#glowg)">
+    <animate attributeName="opacity" values=".55;1;.55" dur="3.2s" repeatCount="indefinite"/>
+  </ellipse>
   <!-- shield volcano profile -->
-  <path d="M0 106 Q 55 78 92 66 L 128 66 Q 168 78 220 106 L 220 130 L 0 130 Z"
-        fill="#1b2f3f"/>
-  <!-- caldera rim + gentle steam -->
-  <path d="M92 66 L 128 66" stroke="#2e4a61" stroke-width="2.5" fill="none"/>
-  <path d="M106 62 q 6 -9 14 -3 q 7 5 14 -1" stroke="url(#plume)" stroke-width="5"
-        fill="none" stroke-linecap="round" opacity=".8"/>
-  <!-- status light -->
-  <circle cx="18" cy="18" r="5" fill="#3ddc84">
+  <path d="M110 104 Q 185 76 222 66 L 258 66 Q 295 76 370 104 L 370 120 L 110 120 Z" fill="#1b2f3f"/>
+  <path d="M222 66 L 258 66" stroke="#2e4a61" stroke-width="2.5" fill="none"/>
+  <!-- gentle steam drifting E -->
+  <path d="M250 58 q 24 -9 48 -3 q 24 5 44 -2" stroke="url(#plume)" stroke-width="6"
+        fill="none" stroke-linecap="round" opacity=".7">
+    <animate attributeName="opacity" values=".45;.8;.45" dur="4s" repeatCount="indefinite"/>
+  </path>
+  <!-- status light + big label, left column -->
+  <circle cx="30" cy="52" r="8" fill="#3ddc84">
     <animate attributeName="opacity" values="1;.45;1" dur="3.2s" repeatCount="indefinite"/>
   </circle>
-  <text x="30" y="22" fill="#3ddc84" font-size="11" letter-spacing="2">NORMAL</text>
-  <text x="18" y="120" fill="#8fb0c7" font-size="10" letter-spacing="1">KĪLAUEA · HQNO monitor</text>
+  <text x="50" y="62" fill="#3ddc84" font-size="30" font-weight="bold" letter-spacing="4">NORMAL</text>
+  <text x="50" y="86" fill="#8fb0c7" font-size="13" letter-spacing="2">KĪLAUEA · HQNO monitor</text>
+  <!-- stars -->
+  <g fill="#5c7c94"><circle cx="392" cy="20" r="1.4"/><circle cx="414" cy="34" r="1"/><circle cx="370" cy="40" r="1.2"/></g>
 </svg>
