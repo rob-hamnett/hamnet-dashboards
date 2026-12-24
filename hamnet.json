@@ -3003,7 +3003,7 @@
             "uid": "P4169E866C3094E38"
           },
           "editorMode": "code",
-          "expr": "label_replace(weather:badge_press, \"src\", \"https://raw.githubusercontent.com/rob-hamnett/neuromancer-live/live/weather/press/press-$pf.svg\", \"job\", \".+\")",
+          "expr": "label_replace(weather:badge_press_adj, \"src\", \"https://raw.githubusercontent.com/rob-hamnett/neuromancer-live/live/weather/press/press-$pf.svg\", \"job\", \".+\")",
           "format": "table",
           "instant": true,
           "legendFormat": "__auto",
@@ -3325,7 +3325,7 @@
         },
         "query": {
           "qryType": 3,
-          "query": "query_result(weather:badge_press)",
+          "query": "query_result(weather:badge_press_adj)",
           "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
         "refresh": 1,
@@ -3335,7 +3335,8 @@
         },
         "hide": 2,
         "regex": "/.*\\}\\s+(\\d+)/",
-        "regexApplyTo": "value"
+        "regexApplyTo": "value",
+        "definition": "query_result(weather:badge_press_adj)"
       }
     ]
   },
