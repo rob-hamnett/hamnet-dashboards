@@ -3283,7 +3283,7 @@
         },
         "query": {
           "qryType": 3,
-          "query": "query_result(clamp_max(clamp_min(round(avg(temp_c{location=\"ambient\"})),0),45))",
+          "query": "query_result(label_replace(clamp_max(clamp_min(round(avg(temp_c{location=\"ambient\"})),0),45), \"frame\", \"temp\", \"\", \"\"))",
           "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
         "refresh": 1,
@@ -3302,7 +3302,7 @@
         },
         "query": {
           "qryType": 3,
-          "query": "query_result(clamp_max(clamp_min(round(avg(humidity_percent{location=\"ambient\"})),0),100))",
+          "query": "query_result(label_replace(clamp_max(clamp_min(round(avg(humidity_percent{location=\"ambient\"})),0),100), \"frame\", \"hum\", \"\", \"\"))",
           "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
         "refresh": 1,
@@ -3321,7 +3321,7 @@
         },
         "query": {
           "qryType": 3,
-          "query": "query_result(clamp_max(clamp_min(round(avg(pressure_hpa)),860),1040))",
+          "query": "query_result(label_replace(clamp_max(clamp_min(round(avg(pressure_hpa)),860),1040), \"frame\", \"press\", \"\", \"\"))",
           "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
         "refresh": 1,
