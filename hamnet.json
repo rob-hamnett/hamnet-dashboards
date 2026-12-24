@@ -3262,7 +3262,7 @@
         },
         "query": {
           "qryType": 3,
-          "query": "query_result(clamp_min(clamp_max(round(avg(temp_c{location=\"ambient\"})),0),45))",
+          "query": "query_result(clamp_max(clamp_min(round(avg(temp_c{location=\"ambient\"})),0),45))",
           "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
         "refresh": 2,
@@ -3281,7 +3281,7 @@
         },
         "query": {
           "qryType": 3,
-          "query": "query_result(clamp_min(clamp_max(round(avg(humidity_percent{location=\"ambient\"})),0),100))",
+          "query": "query_result(clamp_max(clamp_min(round(avg(humidity_percent{location=\"ambient\"})),0),100))",
           "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
         "refresh": 2,
@@ -3300,7 +3300,7 @@
         },
         "query": {
           "qryType": 3,
-          "query": "query_result(clamp_min(clamp_max(round(avg(pressure_hpa)),990),1040))",
+          "query": "query_result(clamp_max(clamp_min(round(avg(pressure_hpa)),860),1040))",
           "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
         "refresh": 2,
