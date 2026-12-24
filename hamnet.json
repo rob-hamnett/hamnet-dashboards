@@ -3003,7 +3003,7 @@
             "uid": "P4169E866C3094E38"
           },
           "editorMode": "code",
-          "expr": "label_replace(weather:badge_press_adj, \"src\", \"https://raw.githubusercontent.com/rob-hamnett/neuromancer-live/live/weather/press/press-$pf.svg\", \"job\", \".+\")",
+          "expr": "label_replace(weather:badge_press_adj, \"src\", \"https://raw.githubusercontent.com/rob-hamnett/neuromancer-live/live/weather/press/press-$baro.svg\", \"job\", \".+\")",
           "format": "table",
           "instant": true,
           "legendFormat": "__auto",
@@ -3317,7 +3317,7 @@
         "regexApplyTo": "value"
       },
       {
-        "name": "pf",
+        "name": "baro",
         "type": "query",
         "datasource": {
           "type": "prometheus",
@@ -3330,8 +3330,8 @@
         },
         "refresh": 1,
         "current": {
-          "text": "25",
-          "value": "25"
+          "text": "1011",
+          "value": "1011"
         },
         "hide": 2,
         "regex": "/.*\\}\\s+(\\d+)/",
