@@ -2853,7 +2853,7 @@
             "uid": "P4169E866C3094E38"
           },
           "editorMode": "code",
-          "expr": "label_replace(vector(1), \"src\", \"https://raw.githubusercontent.com/rob-hamnett/neuromancer-live/live/weather/temp/temp-$temp_frame.svg\", \"job\", \"^$||.+\")",
+          "expr": "label_replace(vector(1), \"src\", \"https://raw.githubusercontent.com/rob-hamnett/neuromancer-live/live/weather/temp/temp-$temp_frame.svg\", \"\", \"\")",
           "format": "table",
           "instant": true,
           "legendFormat": "__auto",
@@ -2921,7 +2921,7 @@
             "uid": "P4169E866C3094E38"
           },
           "editorMode": "code",
-          "expr": "label_replace(vector(1), \"src\", \"https://raw.githubusercontent.com/rob-hamnett/neuromancer-live/live/weather/hum/hum-$hum_frame.svg\", \"job\", \"^$||.+\")",
+          "expr": "label_replace(vector(1), \"src\", \"https://raw.githubusercontent.com/rob-hamnett/neuromancer-live/live/weather/hum/hum-$hum_frame.svg\", \"\", \"\")",
           "format": "table",
           "instant": true,
           "legendFormat": "__auto",
@@ -2989,7 +2989,7 @@
             "uid": "P4169E866C3094E38"
           },
           "editorMode": "code",
-          "expr": "label_replace(vector(1), \"src\", \"https://raw.githubusercontent.com/rob-hamnett/neuromancer-live/live/weather/press/press-$press_frame.svg\", \"job\", \"^$||.+\")",
+          "expr": "label_replace(vector(1), \"src\", \"https://raw.githubusercontent.com/rob-hamnett/neuromancer-live/live/weather/press/press-$press_frame.svg\", \"\", \"\")",
           "format": "table",
           "instant": true,
           "legendFormat": "__auto",
