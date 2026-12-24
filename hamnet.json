@@ -2853,7 +2853,7 @@
             "uid": "P4169E866C3094E38"
           },
           "editorMode": "code",
-          "expr": "label_replace(avg(temp_c{location=\"ambient\"}), \"src\", \"https://raw.githubusercontent.com/rob-hamnett/neuromancer-live/live/weather/temp/temp-${temp_frame}.svg\", \"\", \"\")",
+          "expr": "label_replace(avg(temp_c{location=\"ambient\"}), \"src\", \"https://raw.githubusercontent.com/rob-hamnett/neuromancer-live/live/weather/temp/temp-${tframe}.svg\", \"\", \"\")",
           "format": "table",
           "instant": true,
           "legendFormat": "__auto",
@@ -2928,7 +2928,7 @@
             "uid": "P4169E866C3094E38"
           },
           "editorMode": "code",
-          "expr": "label_replace(avg(humidity_percent{location=\"ambient\"}), \"src\", \"https://raw.githubusercontent.com/rob-hamnett/neuromancer-live/live/weather/hum/hum-${hum_frame}.svg\", \"\", \"\")",
+          "expr": "label_replace(avg(humidity_percent{location=\"ambient\"}), \"src\", \"https://raw.githubusercontent.com/rob-hamnett/neuromancer-live/live/weather/hum/hum-${hframe}.svg\", \"\", \"\")",
           "format": "table",
           "instant": true,
           "legendFormat": "__auto",
@@ -3003,7 +3003,7 @@
             "uid": "P4169E866C3094E38"
           },
           "editorMode": "code",
-          "expr": "label_replace(avg(pressure_hpa), \"src\", \"https://raw.githubusercontent.com/rob-hamnett/neuromancer-live/live/weather/press/press-${press_frame}.svg\", \"\", \"\")",
+          "expr": "label_replace(avg(pressure_hpa), \"src\", \"https://raw.githubusercontent.com/rob-hamnett/neuromancer-live/live/weather/press/press-${pframe}.svg\", \"\", \"\")",
           "format": "table",
           "instant": true,
           "legendFormat": "__auto",
@@ -3275,7 +3275,7 @@
         "sort": 0
       },
       {
-        "name": "temp_frame",
+        "name": "tframe",
         "type": "query",
         "datasource": {
           "type": "prometheus",
@@ -3288,13 +3288,13 @@
         },
         "refresh": 1,
         "current": {
-          "text": "0",
-          "value": "0"
+          "text": "15",
+          "value": "15"
         },
         "hide": 2
       },
       {
-        "name": "hum_frame",
+        "name": "hframe",
         "type": "query",
         "datasource": {
           "type": "prometheus",
@@ -3307,13 +3307,13 @@
         },
         "refresh": 1,
         "current": {
-          "text": "0",
-          "value": "0"
+          "text": "15",
+          "value": "15"
         },
         "hide": 2
       },
       {
-        "name": "press_frame",
+        "name": "pframe",
         "type": "query",
         "datasource": {
           "type": "prometheus",
@@ -3326,8 +3326,8 @@
         },
         "refresh": 1,
         "current": {
-          "text": "0",
-          "value": "0"
+          "text": "15",
+          "value": "15"
         },
         "hide": 2
       }
