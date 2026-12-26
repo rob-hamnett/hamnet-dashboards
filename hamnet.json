@@ -3179,7 +3179,7 @@
           "query": "query_result($temp_c * 9/5 + 32)",
           "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
-        "refresh": 1,
+        "refresh": 2,
         "regex": ".*?(\\d+\\.\\d+).*",
         "regexApplyTo": "value",
         "type": "query"
@@ -3202,7 +3202,7 @@
           "query": "query_result($temp_f)",
           "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
-        "refresh": 1,
+        "refresh": 2,
         "regex": ".*?(\\d+\\.\\d{2}|\\d).*",
         "regexApplyTo": "value",
         "type": "query"
@@ -3306,7 +3306,7 @@
           "query": "query_result(weather:badge_temp)",
           "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
-        "refresh": 1,
+        "refresh": 2,
         "current": {
           "text": "25",
           "value": "25"
@@ -3327,7 +3327,7 @@
           "query": "query_result(weather:badge_hum)",
           "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
-        "refresh": 1,
+        "refresh": 2,
         "current": {
           "text": "25",
           "value": "25"
@@ -3348,7 +3348,7 @@
           "query": "query_result(weather:badge_press_adj)",
           "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
-        "refresh": 1,
+        "refresh": 2,
         "current": {
           "text": "1011",
           "value": "1011"
