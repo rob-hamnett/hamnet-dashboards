@@ -878,6 +878,45 @@
                 {
                   "check": {
                     "operation": "eq",
+                    "property": "name",
+                    "value": "Halema’uma’u (Kilauea)"
+                  },
+                  "style": {
+                    "color": {
+                      "fixed": "#C0392B"
+                    },
+                    "opacity": 0.9,
+                    "rotation": {
+                      "fixed": 0,
+                      "max": 360,
+                      "min": -360,
+                      "mode": "mod"
+                    },
+                    "size": {
+                      "fixed": 4,
+                      "max": 15,
+                      "min": 2
+                    },
+                    "symbol": {
+                      "fixed": "img/icons/marker/circle.svg",
+                      "mode": "fixed"
+                    },
+                    "symbolAlign": {
+                      "horizontal": "center",
+                      "vertical": "center"
+                    },
+                    "textConfig": {
+                      "fontSize": 12,
+                      "offsetX": 0,
+                      "offsetY": 0,
+                      "textAlign": "center",
+                      "textBaseline": "middle"
+                    }
+                  }
+                },
+                {
+                  "check": {
+                    "operation": "eq",
                     "property": "calm",
                     "value": true
                   },
@@ -964,45 +1003,6 @@
                       "fixed": "#E02F44"
                     },
                     "opacity": 1,
-                    "rotation": {
-                      "fixed": 0,
-                      "max": 360,
-                      "min": -360,
-                      "mode": "mod"
-                    },
-                    "size": {
-                      "fixed": 5,
-                      "max": 15,
-                      "min": 2
-                    },
-                    "symbol": {
-                      "fixed": "img/icons/marker/circle.svg",
-                      "mode": "fixed"
-                    },
-                    "symbolAlign": {
-                      "horizontal": "center",
-                      "vertical": "center"
-                    },
-                    "textConfig": {
-                      "fontSize": 12,
-                      "offsetX": 0,
-                      "offsetY": 0,
-                      "textAlign": "center",
-                      "textBaseline": "middle"
-                    }
-                  }
-                },
-                {
-                  "check": {
-                    "operation": "withIn",
-                    "property": "name",
-                    "value": "wind transport"
-                  },
-                  "style": {
-                    "color": {
-                      "fixed": "#73BF69"
-                    },
-                    "opacity": 0.4,
                     "rotation": {
                       "fixed": 0,
                       "max": 360,
