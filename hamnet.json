@@ -1998,7 +1998,7 @@
             "uid": "P4169E866C3094E38"
           },
           "editorMode": "code",
-          "expr": "label_replace(weather:rain_depth_percent, \"src\", \"https://raw.githubusercontent.com/rob-hamnett/neuromancer-live/live/tanks/tank-${tank_value:raw}.svg\", \"job\", \".+\")",
+          "expr": "label_replace(weather:rain_depth_percent, \"src\", \"https://raw.githubusercontent.com/rob-hamnett/neuromancer-live/live/tanks/tank-${tank_value:raw}.svg\", \"job\", \".*\")",
           "format": "table",
           "instant": true,
           "legendFormat": "__auto",
@@ -2873,7 +2873,7 @@
             "uid": "P4169E866C3094E38"
           },
           "editorMode": "code",
-          "expr": "label_replace(weather:badge_temp, \"src\", \"https://raw.githubusercontent.com/rob-hamnett/neuromancer-live/live/weather/temp/temp-$tf.svg\", \"job\", \".+\")",
+          "expr": "label_replace(weather:badge_temp, \"src\", \"https://raw.githubusercontent.com/rob-hamnett/neuromancer-live/live/weather/temp/temp-$tf.svg\", \"job\", \".*\")",
           "format": "table",
           "instant": true,
           "legendFormat": "__auto",
@@ -2948,7 +2948,7 @@
             "uid": "P4169E866C3094E38"
           },
           "editorMode": "code",
-          "expr": "label_replace(weather:badge_hum, \"src\", \"https://raw.githubusercontent.com/rob-hamnett/neuromancer-live/live/weather/hum/hum-$hf.svg\", \"job\", \".+\")",
+          "expr": "label_replace(weather:badge_hum, \"src\", \"https://raw.githubusercontent.com/rob-hamnett/neuromancer-live/live/weather/hum/hum-$hf.svg\", \"job\", \".*\")",
           "format": "table",
           "instant": true,
           "legendFormat": "__auto",
@@ -3023,7 +3023,7 @@
             "uid": "P4169E866C3094E38"
           },
           "editorMode": "code",
-          "expr": "label_replace(weather:badge_press_adj, \"src\", \"https://raw.githubusercontent.com/rob-hamnett/neuromancer-live/live/weather/press/press-$baro.svg\", \"job\", \".+\")",
+          "expr": "label_replace(weather:badge_press_adj, \"src\", \"https://raw.githubusercontent.com/rob-hamnett/neuromancer-live/live/weather/press/press-$baro.svg\", \"job\", \".*\")",
           "format": "table",
           "instant": true,
           "legendFormat": "__auto",
