@@ -3379,7 +3379,7 @@
           "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
         "refresh": 2,
-        "regex": "\\}\\s+(\\d+)",
+        "regex": "/.*\\}\\s+(\\d+)/",
         "regexApplyTo": "value",
         "staticOptions": [],
         "type": "query"
@@ -3405,7 +3405,7 @@
           "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
         "refresh": 2,
-        "regex": "\\}\\s+(\\d+)",
+        "regex": "/.*\\}\\s+(\\d+)/",
         "regexApplyTo": "value",
         "staticOptions": [],
         "type": "query"
@@ -3431,7 +3431,7 @@
           "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
         "refresh": 2,
-        "regex": "cf=\"([a-z-]+)\"",
+        "regex": "/.*cf=\"([a-z-]+)\".*/",
         "regexApplyTo": "value",
         "staticOptions": [],
         "type": "query"
@@ -3457,7 +3457,7 @@
           "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
         "refresh": 2,
-        "regex": "\\}\\s+(\\d+)",
+        "regex": "/.*\\}\\s+(\\d+)/",
         "regexApplyTo": "value",
         "staticOptions": [],
         "type": "query"
@@ -3483,7 +3483,7 @@
           "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
         "refresh": 2,
-        "regex": "c=\"(off|orange|red)\"",
+        "regex": "/.*c=\"(off|orange|red)\".*/",
         "regexApplyTo": "value",
         "staticOptions": [],
         "type": "query"
